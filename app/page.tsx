@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import LocationExplorer from "@/app/components/location/LocationExplorer";
 import HomeHero from "./home/HomeHero";
 import SectionAboutHome from "./home/sectionAbouthome";
 import SectionWorldHome from "./home/sectionWorldHome";
