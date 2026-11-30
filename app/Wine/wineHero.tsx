@@ -37,7 +37,7 @@ export default function WineHero({ active, onChange }: WineHeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.6, ease: EASE }}
         >
-          <WineFilter active={active} onChange={onChange} />
+          {/* <WineFilter active={active} onChange={onChange} /> */}
         </motion.div>
       </div>
     </section>

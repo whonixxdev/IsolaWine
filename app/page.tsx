@@ -5,6 +5,7 @@ import HomeHero from "./home/HomeHero";
 import SectionAboutHome from "./home/sectionAbouthome";
 import SectionWorldHome from "./home/sectionWorldHome";
 import SectionStockistsHome from "./home/sectionStockistsHome";
+import LocationMap from "@/app/components/location/LocationMap";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <SectionAboutHome />
       <SectionWorldHome />
       <SectionStockistsHome />
+      <LocationMap/>
     </main>
   );
 }

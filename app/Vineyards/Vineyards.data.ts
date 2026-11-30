@@ -63,7 +63,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "White grape",
     description:
       "A versatile white grape with bright acidity and a fresh, fruity character.",
-    image: null,
+    image: "/assets/imgs/Vineyards/anggur.webp",
     imageAlt: "Chenin Blanc grapes on the vine",
   },
 ];
@@ -78,7 +78,7 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
       "Italian know-how guides the way we care for the vines, while the daily experience of our Balinese team shapes how that knowledge is applied to the island’s land and climate.",
       "Together they follow organic principles and the highest European standards, in the vineyard as in the winery.",
     ],
-    image: null,
+    image: "/assets/imgs/Vineyards/poto4.webp",
     imageAlt: "A Balinese vineyard worker and an Italian winemaker picking grapes together",
   },
   {
@@ -86,10 +86,11 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
     eyebrow: "Terroir",
     title: "Concept of Terroir",
     paragraphs: [
-      "Terroir is the sum of everything that shapes a vine: the soil, the climate, the landscape and the people who tend it.",
-      "In Bali, that means a tropical island setting very different from the classic wine regions of Europe, and it gives our wines a sense of place that is their own.",
+      "Terroir is everything that shapes a vine: the soil, the climate, the landscape, and the people who tend it.",
+      "At Isola Wine, our terroir is the Buleleng Coast in North Bali. Our vines grow in volcanic soil, close to the sea and next to rice fields, in a tropical setting very different from the classic wine regions of Europe. We train them high, in a tent-like shape, to keep the grapes in the shade and let the air move through, and we use no synthetic substances on the plants.",
+      "Italian viticulture meets Balinese tradition here, and every bottle of Isola is grown, made, and bottled 100% in Bali. That is what gives our wines a sense of place that is truly their own.",
     ],
-    image: null,
+    image: "/assets/imgs/Vineyards/poto2.webp",
     imageAlt: "A vineyard worker holding a bunch of freshly picked grapes",
   },
 ];
