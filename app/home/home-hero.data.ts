@@ -12,7 +12,8 @@ export interface ExperienceItem {
 export interface WineShowcaseItem {
   id: string;
   title: string;
-  price: string;
+  note: string;
+  price?: string;
   image: string;
   alt: string;
   href: string;
@@ -25,9 +26,9 @@ export const GATE_WINDOW = "M586 300L676 210H836L926 300V982H586Z";
 export const BOTTLE_VISIBLE_RATIO = 0.8;
 
 export const STATS: StatItem[] = [
-  { value: "2012", label: "Project Founded" },
-  { value: "Bali", label: "Place of Production" },
-  { value: "Italian", label: "Winemaking Expertise" },
+  { value: "2012", label: "Founded" },
+  { value: "Bali", label: "Produced in" },
+  { value: "Italian", label: "Winemaking" },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -52,7 +53,7 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
   {
     id: "standar-rosso-reg",
     title: "Rosso",
-    price: "$10 / $42",
+    note: "Red wine",
     image: "/assets/imgs/botol/standar/StandarRossoreg.png",
     alt: "Isola Rosso bottle",
     href: "/Shop",
@@ -60,15 +61,15 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
   {
     id: "standar-bianco",
     title: "Bianco",
-    price: "$12 / $48",
+    note: "White wine",
     image: "/assets/imgs/botol/standar/StandarBianco.png",
     alt: "Isola Bianco bottle",
     href: "/Shop",
   },
   {
     id: "limited-riserva",
-    title: "Isola Riserva",
-    price: "$15 / $58",
+    title: "Riserva",
+    note: "Limited edition",
     image: "/assets/imgs/botol/limited/LimitedRiserva.png",
     alt: "Isola Riserva limited edition bottle",
     href: "/Shop",
@@ -76,7 +77,7 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
   {
     id: "standar-moscato-dolce-reg",
     title: "Moscato Dolce",
-    price: "$12 / $48",
+    note: "Sweet white",
     image: "/assets/imgs/botol/standar/StandarMoscatoDolcereg.png",
     alt: "Isola Moscato Dolce bottle",
     href: "/Shop",
@@ -84,7 +85,7 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
   {
     id: "standar-rubino-dolce",
     title: "Rubino Dolce",
-    price: "$12 / $48",
+    note: "Sweet red",
     image: "/assets/imgs/botol/standar/StandarRubinoDolce.png",
     alt: "Isola Rubino Dolce bottle",
     href: "/Shop",
@@ -92,7 +93,7 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
   {
     id: "standar-bianco-raw",
     title: "Bianco Raw",
-    price: "$14 / $54",
+    note: "Raw white",
     image: "/assets/imgs/botol/standar/StandarBiancoRaw.png",
     alt: "Isola Bianco Raw bottle",
     href: "/Shop",
@@ -100,39 +101,39 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
   {
     id: "standar-rosso-raw",
     title: "Rosso Raw",
-    price: "$14 / $54",
+    note: "Raw red",
     image: "/assets/imgs/botol/standar/StandarRossoRaw.png",
     alt: "Isola Rosso Raw bottle",
     href: "/Shop",
   },
   {
     id: "limited-bianco",
-    title: "Isola Bianco Limited",
-    price: "$16 / $62",
+    title: "Bianco Limited",
+    note: "Limited · White",
     image: "/assets/imgs/botol/limited/LimitedBianco.png",
     alt: "Isola Bianco Limited bottle",
     href: "/Shop",
   },
   {
     id: "limited-moscato-dolce",
-    title: "Isola Moscato Dolce Limited",
-    price: "$16 / $62",
+    title: "Moscato Dolce Limited",
+    note: "Limited · Sweet",
     image: "/assets/imgs/botol/limited/LimitedMoscatoDolce.png",
     alt: "Isola Moscato Dolce Limited bottle",
     href: "/Shop",
   },
   {
     id: "limited-rosato",
-    title: "Isola Rosato Limited",
-    price: "$16 / $62",
+    title: "Rosato Limited",
+    note: "Limited · Rosé",
     image: "/assets/imgs/botol/limited/LimitedRosato.png",
     alt: "Isola Rosato Limited bottle",
     href: "/Shop",
   },
   {
     id: "limited-rosso",
-    title: "Isola Rosso Limited",
-    price: "$16 / $62",
+    title: "Rosso Limited",
+    note: "Limited · Red",
     image: "/assets/imgs/botol/limited/LimitedRosso.png",
     alt: "Isola Rosso Limited bottle",
     href: "/Shop",

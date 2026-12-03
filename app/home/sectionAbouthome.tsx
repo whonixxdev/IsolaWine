@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, type Variants } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { SERIF_FONT } from "./home-hero.data";
 import MagneticWrapper from "../components/animations/Magnetic/MagneticWrapper";
 
@@ -34,21 +34,25 @@ const STORY_POINTS: StoryPoint[] = [
   },
 ];
 
-const groupVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: EASE },
-  },
-};
-
 export default function SectionAboutHome() {
+  const reduce = useReducedMotion() ?? false;
+
+  const groupVariants: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: reduce ? 0 : 0.12 } },
+  };
+
+  const itemVariants: Variants = {
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: reduce
+        ? { duration: 0.15 }
+        : { duration: 0.8, ease: EASE },
+    },
+  };
+
   return (
     <section className="relative w-full border-t border-[#1E2A21]/15 bg-[#F8F6EF] text-[#1E2A21]">
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 px-[6vw] py-16 sm:gap-12 sm:py-20 lg:grid-cols-2 lg:gap-[6vw] lg:px-[4.5vw] lg:py-28">
@@ -61,7 +65,7 @@ export default function SectionAboutHome() {
         >
           <motion.p
             variants={itemVariants}
-            className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#6B1E2B]"
+            className="text-xs font-medium uppercase tracking-[0.28em] text-[#6B1E2B]"
           >
             Our Story
           </motion.p>
@@ -69,7 +73,7 @@ export default function SectionAboutHome() {
           <motion.h2
             variants={itemVariants}
             style={SERIF_FONT}
-            className="mt-5 text-[clamp(2.25rem,8.5vw,3rem)] font-normal leading-[1.05] tracking-[-0.01em] sm:text-[clamp(2.5rem,4.2vw,4.25rem)]"
+            className="mt-5 text-[clamp(2.25rem,8.5vw,3rem)] font-normal leading-[1.08] tracking-[-0.01em] sm:text-[clamp(2.5rem,4.2vw,4.25rem)]"
           >
             A boutique winery,
             <br />
@@ -78,19 +82,18 @@ export default function SectionAboutHome() {
 
           <motion.p
             variants={itemVariants}
-            className="mt-6 max-w-[46ch] text-[15px] leading-[1.7] text-[#1E2A21]/80"
+            className="mt-6 max-w-[46ch] text-base leading-[1.65] text-[#1E2A21]/80"
           >
-            Isola Wine is a small Balinese winery that puts quality before
-            volume. Our grapes are grown with environmentally conscious methods,
-            and every bottle is made with restraint, so the fruit and the land
-            can speak for themselves.
+            Isola is a boutique winery in North Bali. Italian winemaking
+            knowledge meets Balinese farming, on an island that shares its
+            volcanic soil and warm climate with Sicily.
           </motion.p>
 
           <motion.div variants={itemVariants} className="mt-8 sm:mt-9">
             <MagneticWrapper range={0.1}>
               <Link
                 href={STORY_LINK}
-                className="inline-flex items-center gap-3 rounded-full border border-[#1E2A21]/60 px-7 py-3.5 text-[11px] uppercase tracking-[0.28em] text-[#1E2A21] transition-colors duration-300 hover:bg-[#1E2A21] hover:text-[#F8F6EF]"
+                className="inline-flex items-center gap-3 rounded-full border border-[#1E2A21]/60 px-7 py-3.5 text-xs uppercase tracking-[0.26em] text-[#1E2A21] transition-colors duration-300 hover:bg-[#1E2A21] hover:text-[#F8F6EF]"
               >
                 Read our story
                 <span aria-hidden="true">→</span>
@@ -107,14 +110,14 @@ export default function SectionAboutHome() {
               >
                 <p
                   style={SERIF_FONT}
-                  className="text-[18px] leading-none text-[#1E2A21]/70"
+                  className="text-lg leading-none text-[#1E2A21]/70"
                 >
                   {point.number}
                 </p>
-                <p className="mt-4 text-[10.5px] font-medium uppercase tracking-[0.24em] text-[#1E2A21]">
+                <p className="mt-4 text-xs font-medium uppercase tracking-[0.22em] text-[#1E2A21]">
                   {point.title}
                 </p>
-                <p className="mt-2 text-[12.5px] leading-[1.6] text-[#1E2A21]/70">
+                <p className="mt-2 text-sm leading-[1.6] text-[#1E2A21]/70">
                   {point.text}
                 </p>
               </motion.div>
@@ -123,10 +126,10 @@ export default function SectionAboutHome() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1, ease: EASE }}
+          transition={reduce ? { duration: 0.15 } : { duration: 1, ease: EASE }}
           className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-2xl bg-[#E5DBC0]/60 lg:ml-auto"
         >
           <Image

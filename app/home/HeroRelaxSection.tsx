@@ -9,6 +9,7 @@ import {
   AnimatePresence,
   motion,
   useAnimationControls,
+  useReducedMotion,
   type PanInfo,
   type Variants,
 } from "motion/react";
@@ -31,33 +32,42 @@ const TRACK_STEP = "-33.3333%";
 const SWIPE_DISTANCE = 60;
 const SWIPE_VELOCITY = 400;
 
-const infoGroupVariants: Variants = {
+const createInfoGroupVariants = (reduce: boolean): Variants => ({
   enter: {},
-  center: { transition: { staggerChildren: 0.09 } },
-  exit: { transition: { staggerChildren: 0.04 } },
-};
+  center: { transition: { staggerChildren: reduce ? 0 : 0.09 } },
+  exit: { transition: { staggerChildren: reduce ? 0 : 0.04 } },
+});
 
-const infoItemVariants: Variants = {
-  enter: { opacity: 0, y: -18, x: 28 },
+const createInfoItemVariants = (reduce: boolean): Variants => ({
+  enter: reduce ? { opacity: 0 } : { opacity: 0, y: -18, x: 28 },
   center: {
     opacity: 1,
     y: 0,
     x: 0,
-    transition: { duration: 0.6, ease: TEXT_EASE_IN },
+    transition: reduce
+      ? { duration: 0.15 }
+      : { duration: 0.6, ease: TEXT_EASE_IN },
   },
-  exit: {
-    opacity: 0,
-    y: 14,
-    x: -28,
-    transition: { duration: 0.3, ease: TEXT_EASE_OUT },
-  },
-};
+  exit: reduce
+    ? { opacity: 0, transition: { duration: 0.1 } }
+    : {
+        opacity: 0,
+        y: 14,
+        x: -28,
+        transition: { duration: 0.3, ease: TEXT_EASE_OUT },
+      },
+});
 
 export default function HeroRelaxSection({
   relaxRef,
   landingRef,
   flow = false,
 }: HeroRelaxSectionProps) {
+  const reduce = useReducedMotion() ?? false;
+  const slideDuration = reduce ? 0.01 : SLIDE_DURATION;
+  const infoGroupVariants = createInfoGroupVariants(reduce);
+  const infoItemVariants = createInfoItemVariants(reduce);
+
   const totalWines = WINE_SHOWCASE.length;
   const [startIndex, setStartIndex] = useState(0);
   const [textIndex, setTextIndex] = useState(0);
@@ -82,7 +92,7 @@ export default function HeroRelaxSection({
 
     await trackControls.start({
       x: TRACK_STEP,
-      transition: { duration: SLIDE_DURATION, ease: SLIDE_EASE },
+      transition: { duration: slideDuration, ease: SLIDE_EASE },
     });
 
     flushSync(() => {
@@ -109,7 +119,7 @@ export default function HeroRelaxSection({
 
     await trackControls.start({
       x: "0%",
-      transition: { duration: SLIDE_DURATION, ease: SLIDE_EASE },
+      transition: { duration: slideDuration, ease: SLIDE_EASE },
     });
 
     slidingRef.current = false;
@@ -140,7 +150,7 @@ export default function HeroRelaxSection({
       ref={relaxRef}
       className={`${
         flow ? "relative h-svh" : "absolute left-0 top-full z-20 h-full"
-      } w-full overflow-hidden bg-[#F8F6EF] pt-[4.75rem] text-[#1E2A21] lg:pt-0`}
+      } w-full overflow-hidden bg-[#F8F6EF] pt-24 text-[#1E2A21] lg:pt-0`}
     >
       <div
         aria-hidden="true"
@@ -153,30 +163,29 @@ export default function HeroRelaxSection({
             <h1
               data-relax
               style={SERIF_FONT}
-              className="text-[clamp(1.75rem,7.4vw,2.4rem)] font-normal leading-[1.02] tracking-[-0.015em] text-[#1E2A21] sm:text-[clamp(2.25rem,5vw,3.25rem)] lg:text-[clamp(2.75rem,5.6vw,6rem)]"
+              className="text-[clamp(1.85rem,8vw,2.5rem)] font-normal leading-[1.05] tracking-[-0.015em] text-[#1E2A21] sm:text-[clamp(2.25rem,5vw,3.25rem)] lg:text-[clamp(2.75rem,5.6vw,6rem)]"
             >
-              Just relax, and
+              Wines from
               <br />
-              go with the flow
+              North Bali
             </h1>
 
             <p
               data-relax
-              className="mt-2.5 line-clamp-2 max-w-[44ch] text-[13px] leading-[1.55] text-[#1E2A21]/80 [@media(max-height:600px)]:hidden sm:mt-5 sm:line-clamp-none sm:text-[15.5px] sm:leading-[1.65] lg:mt-7 lg:text-[16.5px]"
+              className="mt-3 max-w-[44ch] text-sm leading-[1.6] text-[#1E2A21]/80 [@media(max-height:600px)]:hidden sm:mt-5 sm:text-[15.5px] sm:leading-[1.65] lg:mt-7 lg:text-[16.5px]"
             >
-              Wine Relax is a premium semi-sweet wine produced from Rkatsiteli
-              grapes using the ancient technology, which has been used by
-              Georgian winemakers for 8000 years.
+              Isola means island in Italian. Our wines are grown in Buleleng,
+              North Bali, and made with Italian winemaking knowledge.
             </p>
 
-            <div data-relax className="mt-3 sm:mt-8 lg:mt-12">
+            <div data-relax className="mt-4 sm:mt-8 lg:mt-12">
               <DiscoverOurWinesButton href="/Wine" />
             </div>
           </div>
 
           <div
             data-relax
-            className="flex shrink-0 flex-row items-center justify-between gap-3 border-t border-[#1E2A21]/15 px-[6vw] py-2 sm:gap-4 sm:px-[5vw] sm:py-4 lg:px-[4.5vw] lg:py-3.5"
+            className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-[#1E2A21]/15 px-[6vw] py-3 sm:gap-4 sm:px-[5vw] sm:py-4 lg:px-[4.5vw] lg:py-3.5"
           >
             <div className="flex items-center gap-3.5 sm:gap-4">
               <div className="relative hidden h-14 w-24 shrink-0 overflow-hidden bg-[#E5DBC0]/60 sm:block">
@@ -191,26 +200,35 @@ export default function HeroRelaxSection({
               <div className="max-w-[30ch]">
                 <p
                   style={SERIF_FONT}
-                  className="text-[14px] font-medium leading-snug text-[#1E2A21] sm:text-[16px]"
+                  className="text-base font-medium leading-snug text-[#1E2A21] sm:text-[17px]"
                 >
-                  Come to the wine-tasting
+                  Visit the winery
                 </p>
-                <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-[1.45] text-[#1E2A21]/75 sm:mt-1 sm:line-clamp-none">
-                  Only on June 1 there will be a tasting of our new wines in
-                  Tbilisi. To sign up for the tasting.
+                <p className="mt-1 text-sm leading-[1.45] text-[#1E2A21]/75">
+                  Tastings and tours at our winery in Tajun, Buleleng.
                 </p>
               </div>
             </div>
 
-            <MagneticWrapper range={0.1}>
-              <div className="-m-4 shrink-0 p-4">
-                <div className="relative h-[72px] w-[72px] lg:h-auto lg:w-auto">
-                  <div className="absolute left-1/2 top-1/2 origin-center -translate-x-1/2 -translate-y-1/2 scale-[0.6] lg:static lg:translate-x-0 lg:translate-y-0 lg:scale-[0.65]">
-                    <OurStoryButton />
+            <Link
+              href="/Contact"
+              className="inline-flex shrink-0 items-center gap-2 border-b border-[#C49A3C] pb-1 text-xs uppercase tracking-[0.2em] text-[#1E2A21] lg:hidden"
+            >
+              Reserve
+              <span aria-hidden="true">→</span>
+            </Link>
+
+            <div className="hidden lg:block">
+              <MagneticWrapper range={0.1}>
+                <div className="-m-4 shrink-0 p-4">
+                  <div className="relative h-auto w-auto">
+                    <div className="static origin-center scale-[0.65]">
+                      <OurStoryButton />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </MagneticWrapper>
+              </MagneticWrapper>
+            </div>
           </div>
         </div>
 
@@ -238,7 +256,7 @@ export default function HeroRelaxSection({
 
           <div
             data-relax
-            className="relative h-[32svh] sm:h-[36svh] md:h-[38svh] lg:h-auto lg:min-h-0 lg:flex-1"
+            className="relative h-[30svh] sm:h-[36svh] md:h-[38svh] lg:h-auto lg:min-h-0 lg:flex-1"
           >
             <motion.div
               onPanEnd={handlePanEnd}
@@ -255,7 +273,7 @@ export default function HeroRelaxSection({
                     ref={slot === 0 ? landingRef : undefined}
                     className="flex h-full w-1/3 items-center justify-center px-2 py-2 sm:py-4"
                   >
-                    <div className="relative flex h-[28svh] w-full items-center justify-center sm:h-[32svh] md:h-[34svh] lg:h-[62svh]">
+                    <div className="relative flex h-[26svh] w-full items-center justify-center sm:h-[32svh] md:h-[34svh] lg:h-[62svh]">
                       <Image
                         src={wine.image}
                         alt={wine.alt}
@@ -296,7 +314,7 @@ export default function HeroRelaxSection({
           <div data-relax className="grid grid-cols-2">
             {textWines.map((wine, column) => (
               <div key={column} className="px-3.5 pb-3 sm:px-6 sm:pb-6 lg:px-8">
-                <div className="min-h-[4.75rem] border-t border-[#1E2A21]/15 pt-3.5 sm:min-h-[5.5rem]">
+                <div className="min-h-[5.5rem] border-t border-[#1E2A21]/15 pt-3 sm:min-h-[6rem] lg:min-h-[4.75rem] lg:pt-3.5">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={wine.id}
@@ -307,23 +325,28 @@ export default function HeroRelaxSection({
                     >
                       <motion.p
                         variants={infoItemVariants}
-                        className="text-[12px] font-normal leading-snug text-[#1E2A21] sm:text-[12.5px]"
+                        className="text-sm font-normal leading-snug text-[#1E2A21] lg:text-[12.5px]"
                       >
                         {wine.title}
                       </motion.p>
                       <motion.div
                         variants={infoItemVariants}
-                        className="mt-3 flex items-center justify-between gap-2"
+                        className="mt-2 flex items-center justify-between gap-2 lg:mt-3"
                       >
-                        <span className="text-[12px] text-[#1E2A21]/75">
-                          {wine.price}
+                        <span className="text-xs text-[#1E2A21]/75">
+                          {wine.note}
                         </span>
                         <Link
                           href={wine.href}
                           aria-label={`View details for ${wine.title}`}
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#1E2A21]/45 text-[12px] leading-none text-[#1E2A21] transition-colors duration-300 hover:border-[#1E2A21] hover:bg-[#1E2A21] hover:text-[#F8F6EF]"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1E2A21]/45 text-sm leading-none text-[#1E2A21] transition-colors duration-300 hover:border-[#1E2A21] hover:bg-[#1E2A21] hover:text-[#F8F6EF] lg:h-6 lg:w-6 lg:text-[12px]"
                         >
-                          +
+                          <span aria-hidden="true" className="lg:hidden">
+                            →
+                          </span>
+                          <span aria-hidden="true" className="hidden lg:inline">
+                            +
+                          </span>
                         </Link>
                       </motion.div>
                     </motion.div>

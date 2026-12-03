@@ -1,188 +1,166 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MotionConfig, motion, type Variants } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "motion/react";
 import HeroRelaxSection from "./HeroRelaxSection";
 import { SERIF_FONT } from "./home-hero.data";
-import { MOBILE_HERO } from "./Homeheromobile.data";
 
-gsap.registerPlugin(ScrollTrigger);
+const HERO_IMAGE = "/assets/imgs/Background/home/BackgroundMobile.jpg";
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const LETTERS = "ISOLA".split("");
+const MAX_SCALE_DROP = 0.08;
+const MAX_DIM = 0.5;
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-const TITLE_LETTERS = MOBILE_HERO.title.split("");
-
-const group: Variants = {
-  hidden: {},
-  visible: { transition: { delayChildren: 0.25, staggerChildren: 0.12 } },
-};
-
-const titleGroup: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.09 } },
-};
-
-const rise: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: EASE },
-  },
-};
-
-const letterRise: Variants = {
-  hidden: { y: "110%" },
-  visible: { y: "0%", transition: { duration: 0.95, ease: EASE } },
+const getProgress = (scrollY: number) => {
+  const height = typeof window === "undefined" ? 800 : window.innerHeight;
+  return Math.min(Math.max(scrollY / height, 0), 1);
 };
 
 export default function HomeHeroMobile() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion() ?? false;
   const relaxRef = useRef<HTMLDivElement>(null);
   const landingRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    const photo = photoRef.current;
+  const { scrollY } = useScroll();
+  const scale = useTransform(
+    scrollY,
+    (value) => 1 - getProgress(value) * MAX_SCALE_DROP,
+  );
+  const dim = useTransform(scrollY, (value) => getProgress(value) * MAX_DIM);
 
-    if (!root || !photo) return;
+  const groupVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: reduce ? 0 : 0.14,
+        delayChildren: reduce ? 0 : 0.25,
+      },
+    },
+  };
 
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.to(photo, {
-        scale: 0.85,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: () => `+=${window.innerHeight}`,
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
-
-    const refreshFrame = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => {
-      cancelAnimationFrame(refreshFrame);
-      mm.revert();
-    };
-  }, []);
+  const itemVariants: Variants = {
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: reduce ? { duration: 0.15 } : { duration: 0.8, ease: EASE },
+    },
+  };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div ref={rootRef} className="relative">
-        <section className="sticky top-0 z-0 h-svh w-full overflow-hidden bg-[#1E2A21] text-[#F8F6EF]">
-          <div
-            ref={photoRef}
-            className="absolute inset-0 origin-center will-change-transform"
+    <div className="relative w-full bg-[#1E2A21]">
+      <motion.div
+        style={reduce ? undefined : { scale }}
+        className="sticky top-0 z-0 h-[100lvh] w-full overflow-hidden bg-[#1E2A21] will-change-transform"
+      >
+        <Image
+          src={HERO_IMAGE}
+          alt="Harvester picking white grapes from the vines at the Isola vineyard in Bali"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[30%_50%]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#1E2A21] opacity-40"
+        />
+
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: dim }}
+          className="absolute inset-0 bg-[#1E2A21]"
+        />
+
+        <motion.div
+          variants={groupVariants}
+          initial="hidden"
+          animate="visible"
+          className="absolute inset-x-0 top-0 flex h-svh flex-col justify-between px-[6vw] pb-[6svh] pt-28"
+        >
+          <motion.p
+            variants={itemVariants}
+            className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.26em] text-[#F4F1EA]"
           >
-            <Image
-              src={MOBILE_HERO.image}
-              alt={MOBILE_HERO.imageAlt}
-              fill
-              priority
-              sizes="100vw"
-              style={{ objectPosition: MOBILE_HERO.imagePosition }}
-              className="object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[#1E2A21]/45"
-            />
-          </div>
+            <span className="h-px w-8 bg-[#C49A3C]" />
+            Welcome to Isola Wine
+          </motion.p>
 
-          <motion.div
-            variants={group}
-            initial="hidden"
-            animate="visible"
-            className="relative z-10 flex h-full flex-col justify-between px-[7vw] pb-14 pt-[7.5rem] sm:px-[8vw]"
-          >
-            <div>
-              <motion.p
-                variants={rise}
-                className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.34em] sm:text-[11px]"
-              >
-                <span className="h-px w-8 bg-[#C49A3C]" />
-                {MOBILE_HERO.eyebrow}
-              </motion.p>
+          <div>
+            <motion.p
+              variants={itemVariants}
+              style={SERIF_FONT}
+              className="max-w-[16ch] text-[clamp(1.75rem,8vw,2.5rem)] italic leading-[1.12] text-[#F4F1EA]"
+            >
+              Italian craft, grown in Bali.
+            </motion.p>
 
-              <motion.p
-                variants={rise}
-                style={SERIF_FONT}
-                className="mt-5 max-w-[16ch] text-[clamp(1.9rem,8.4vw,3.25rem)] font-normal italic leading-[1.1]"
-              >
-                {MOBILE_HERO.welcome}
-              </motion.p>
-            </div>
-
-            <div>
-              <motion.p
-                variants={rise}
-                className="mb-3 text-[10px] font-medium uppercase tracking-[0.34em] text-[#F8F6EF]/85 sm:text-[11px]"
-              >
-                {MOBILE_HERO.tagline}
-              </motion.p>
-
-              <motion.h1
-                variants={titleGroup}
-                aria-label="Isola"
-                style={SERIF_FONT}
-                className="flex text-[clamp(5rem,26vw,13rem)] font-medium leading-none tracking-[0.04em] text-[#C49A3C]"
-              >
-                {TITLE_LETTERS.map((letter: string, index: number) => (
-                  <span
-                    key={`${letter}-${index}`}
-                    aria-hidden="true"
-                    className="-mx-[0.05em] -my-[0.1em] inline-block overflow-hidden px-[0.05em] py-[0.1em]"
-                  >
-                    <motion.span
-                      variants={letterRise}
-                      className="inline-block"
-                    >
-                      {letter}
-                    </motion.span>
-                  </span>
-                ))}
-              </motion.h1>
-
-              <motion.div
-                variants={rise}
-                className="mt-7 flex items-end justify-between gap-6 border-t border-[#F8F6EF]/25 pt-5"
-              >
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#F8F6EF]/85 sm:text-[11px]">
-                  {MOBILE_HERO.location}
-                </p>
-                <Link
-                  href={MOBILE_HERO.ctaHref}
-                  className="inline-flex items-center gap-2 border-b border-[#C49A3C] pb-1 text-[11px] font-medium uppercase tracking-[0.28em] text-[#F8F6EF]"
+            <h1
+              aria-label="Isola"
+              style={SERIF_FONT}
+              className="mt-6 flex text-[length:min(23vw,9rem)] font-medium leading-none tracking-[0.03em] text-[#F4F1EA]"
+            >
+              {LETTERS.map((letter, index) => (
+                <span
+                  key={`${letter}-${index}`}
+                  aria-hidden="true"
+                  className="-my-[0.08em] inline-block overflow-hidden py-[0.08em]"
                 >
-                  {MOBILE_HERO.ctaLabel}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </motion.div>
-            </div>
-          </motion.div>
-        </section>
+                  <motion.span
+                    initial={reduce ? { opacity: 0 } : { y: "110%" }}
+                    animate={reduce ? { opacity: 1 } : { y: "0%" }}
+                    transition={
+                      reduce
+                        ? { duration: 0.15 }
+                        : {
+                            duration: 0.9,
+                            ease: EASE,
+                            delay: 0.6 + index * 0.07,
+                          }
+                    }
+                    className="inline-block"
+                  >
+                    {letter}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
-        <div className="relative z-10 -mt-6 overflow-hidden rounded-t-[1.75rem] bg-[#F8F6EF] shadow-[0_-10px_30px_rgba(0,0,0,0.12)]">
-          <HeroRelaxSection
-            relaxRef={relaxRef}
-            landingRef={landingRef}
-            flow
-          />
-        </div>
+            <motion.div
+              variants={itemVariants}
+              className="mt-6 flex items-center justify-between gap-4 border-t border-[#F4F1EA]/35 pt-4"
+            >
+              <p className="text-xs uppercase tracking-[0.22em] text-[#F4F1EA]/85">
+                Buleleng · North Bali
+              </p>
+              <Link
+                href="/About"
+                className="inline-flex shrink-0 items-center gap-2 border-b border-[#C49A3C] pb-1 text-xs font-medium uppercase tracking-[0.22em] text-[#F4F1EA]"
+              >
+                Our Story
+                <span aria-hidden="true">→</span>
+              </Link>
+            </motion.div>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      <div className="relative z-10 overflow-hidden rounded-t-[28px] bg-[#F8F6EF]">
+        <HeroRelaxSection
+          relaxRef={relaxRef}
+          landingRef={landingRef}
+          flow
+        />
       </div>
-    </MotionConfig>
+    </div>
   );
 }
