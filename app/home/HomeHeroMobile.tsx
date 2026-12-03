@@ -13,7 +13,7 @@ import {
 import HeroRelaxSection from "./HeroRelaxSection";
 import { SERIF_FONT } from "./home-hero.data";
 
-const HERO_IMAGE = "/assets/imgs/Background/home/BackgroundMobile.jpg";
+const HERO_IMAGE = "/assets/imgs/Background/home/BackgroundMobile.png";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const LETTERS = "ISOLA".split("");
 const MAX_SCALE_DROP = 0.08;
