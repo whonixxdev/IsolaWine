@@ -65,7 +65,7 @@ export default function HeroIntroLayer({
         ref={titleRef}
         aria-label="Isola"
         style={SERIF_FONT}
-        className="absolute inset-0 z-20 flex items-center justify-center pb-[8svh] text-[27vw] font-medium leading-none tracking-[0.04em] text-[#C49A3C] lg:text-[23vw]"
+        className="absolute inset-0 z-20 flex items-center justify-center pb-[8svh] pl-[0.04em] text-[27vw] font-medium leading-none tracking-[0.04em] text-[#C49A3C] lg:pb-0 lg:text-[length:min(23vw,40svh)]"
       >
         {"ISOLA".split("").map((letter, index) => (
           <span
@@ -81,22 +81,22 @@ export default function HeroIntroLayer({
       </h1>
 
       <div ref={labelsRef} className="absolute inset-0 z-20">
-        <div className="absolute left-[5vw] top-[12.5%] lg:left-[10vw] lg:top-[200px]">
+        <div className="absolute right-[6vw] top-[12.5%] text-right lg:bottom-[12%] lg:right-[8vw] lg:top-auto">
           <p
             data-intro
-            className="flex items-center gap-3 text-[9px] uppercase tracking-[0.3em] text-[#1E2A21] opacity-0 lg:gap-4 lg:text-[11px] lg:tracking-[0.4em]"
+            className="flex items-center justify-end gap-3 text-[9px] uppercase tracking-[0.3em] text-[#1E2A21] opacity-0 lg:gap-4 lg:text-[11px] lg:tracking-[0.4em]"
           >
+            Grown and Produced in Bali
             <span className="hidden h-px w-10 bg-[#C49A3C] lg:block" />
-            Pure Italian Wine
           </p>
           <p
             data-intro
             style={SERIF_FONT}
             className="mt-5 hidden text-[clamp(1.5rem,2.1vw,2.5rem)] italic leading-[1.15] text-[#1E2A21] opacity-0 lg:block"
           >
-            Poured slowly,
+            Italian craftsmanship,
             <br />
-            enjoyed unhurried.
+            inspired by Bali.
           </p>
         </div>
 
@@ -110,22 +110,22 @@ export default function HeroIntroLayer({
           </div>
         </div>
 
-        <div className="absolute right-[6vw] top-[12.5%] text-right lg:bottom-[12%] lg:right-[8vw] lg:top-auto">
+        <div className="absolute left-[5vw] top-[12.5%] lg:left-[10vw] lg:top-[max(12%,7rem)]">
           <p
             data-intro
-            className="flex items-center justify-end gap-3 text-[9px] uppercase tracking-[0.3em] text-[#1E2A21] opacity-0 lg:gap-4 lg:text-[11px] lg:tracking-[0.4em]"
+            className="flex items-center gap-3 text-[9px] uppercase tracking-[0.3em] text-[#1E2A21] opacity-0 lg:gap-4 lg:text-[11px] lg:tracking-[0.4em]"
           >
-            Produced in Bali
             <span className="hidden h-px w-10 bg-[#C49A3C] lg:block" />
+            Italian Winemaking Expertise
           </p>
           <p
             data-intro
             style={SERIF_FONT}
             className="mt-5 hidden text-[clamp(1.5rem,2.1vw,2.5rem)] italic leading-[1.15] text-[#1E2A21] opacity-0 lg:block"
           >
-            Italian craft,
+            Crafted with care,
             <br />
-            island sunsets.
+            rooted in Bali.
           </p>
         </div>
       </div>

@@ -25,26 +25,26 @@ export const GATE_WINDOW = "M586 300L676 210H836L926 300V982H586Z";
 export const BOTTLE_VISIBLE_RATIO = 0.8;
 
 export const STATS: StatItem[] = [
-  { value: "2012", label: "Established" },
-  { value: "Bali", label: "Produced in" },
-  { value: "Italian", label: "Pure wine" },
+  { value: "2012", label: "Project Founded" },
+  { value: "Bali", label: "Place of Production" },
+  { value: "Italian", label: "Winemaking Expertise" },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     number: "01",
-    title: "Vineyard walk",
-    text: "Wander between the vines and breathe in the island air.",
+    title: "Vineyard Walk",
+    text: "Walk among the vines and take in the natural beauty of Bali.",
   },
   {
     number: "02",
-    title: "Winery visit",
-    text: "See the place where every bottle of Isola is made.",
+    title: "Winery Visit",
+    text: "Discover the place where Isola Wine is made.",
   },
   {
     number: "03",
-    title: "Slow tasting",
-    text: "Pour, sip and take your time with good company.",
+    title: "Wine Tasting",
+    text: "Take your time and enjoy the experience in good company.",
   },
 ];
 

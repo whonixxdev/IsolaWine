@@ -20,6 +20,7 @@ import { SERIF_FONT, WINE_SHOWCASE } from "./home-hero.data";
 interface HeroRelaxSectionProps {
   relaxRef: RefObject<HTMLDivElement | null>;
   landingRef: RefObject<HTMLDivElement | null>;
+  flow?: boolean;
 }
 
 const SLIDE_DURATION = 1;
@@ -55,6 +56,7 @@ const infoItemVariants: Variants = {
 export default function HeroRelaxSection({
   relaxRef,
   landingRef,
+  flow = false,
 }: HeroRelaxSectionProps) {
   const totalWines = WINE_SHOWCASE.length;
   const [startIndex, setStartIndex] = useState(0);
@@ -136,7 +138,9 @@ export default function HeroRelaxSection({
   return (
     <div
       ref={relaxRef}
-      className="absolute left-0 top-full z-20 h-full w-full overflow-hidden bg-[#F8F6EF] pt-[4.75rem] text-[#1E2A21] lg:pt-0"
+      className={`${
+        flow ? "relative h-svh" : "absolute left-0 top-full z-20 h-full"
+      } w-full overflow-hidden bg-[#F8F6EF] pt-[4.75rem] text-[#1E2A21] lg:pt-0`}
     >
       <div
         aria-hidden="true"
