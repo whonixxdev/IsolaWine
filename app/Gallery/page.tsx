@@ -3,6 +3,7 @@ import Link from "next/link";
 import TextTitle from "../components/ui/title/Texttitle";
 import GalleryWine from "./Wine/GalleryWine";
 import GalleryVeneyards from "./Vineyards/GalleryVineyards";
+import GalleryEvents from './Events/GalleryEvents'
 
 
 const galleryCategories = [
@@ -10,6 +11,7 @@ const galleryCategories = [
   { label: "Wine", href: "/Gallery/Wine" },
   { label: "Tours", href: "/Gallery/Tours" },
   { label: "Winery", href: "/Gallery/Winery" },
+  { label: "Events", href: "/Gallery/Events"},
 ] as const;
 
 export default function GalleryPage() {
@@ -37,6 +39,7 @@ export default function GalleryPage() {
 
         <GalleryVeneyards/>
         <GalleryWine />
+        <GalleryEvents/>
       </section>
 
 

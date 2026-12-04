@@ -96,7 +96,7 @@ export default function VineyardsHero() {
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
-        className="relative isolate h-svh min-h-[34rem] w-full overflow-hidden rounded-b-[1.5rem] bg-[#1E2A21] sm:rounded-b-[2rem] lg:rounded-b-[2.25rem]"
+        className="relative isolate h-svh min-h-[34rem] w-full bg-[#1E2A21]"
       >
         <motion.div
           key={`bg-${pathname}`}

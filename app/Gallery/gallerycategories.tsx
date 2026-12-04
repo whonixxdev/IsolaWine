@@ -5,6 +5,7 @@ const galleryCategories = [
   { label: "Wine", href: "/Gallery/Wine" },
   { label: "Tours", href: "/Gallery/Tours" },
   { label: "Winery", href: "/Gallery/Winery" },
+  { label: "Event", href: "/Gallery/Events"}
 ] as const;
 
 interface GalleryCategoriesProps {

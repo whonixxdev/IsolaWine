@@ -8,7 +8,7 @@ const imageDirectory = path.join(
   "public",
   "assets",
   "imgs",
-  "Tours",
+  // "Tours",
 );
 
 function getTourImages(): string[] {

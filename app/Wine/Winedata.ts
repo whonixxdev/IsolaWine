@@ -9,6 +9,7 @@ export interface WineSpec {
 
 export interface WineItemData {
   id: string;
+  family: string;
   name: string;
   type: string;
   category: WineCategory;
@@ -42,9 +43,10 @@ export const WINE_FILTER_NOTES: Record<WineFilterValue, string> = {
   Small: "Small batches, made in reduced quantities.",
 };
 
-export const WINES: WineItemData[] = [
+export const WINE_VARIANTS: WineItemData[] = [
   {
     id: "limited-bianco",
+    family: "bianco",
     name: "Isola Bianco Limited",
     type: "White wine",
     category: "Limited",
@@ -63,6 +65,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "limited-moscato-dolce",
+    family: "moscato-dolce",
     name: "Isola Moscato Dolce Limited",
     type: "Medium sweet & semi-sparkling white wine",
     category: "Limited",
@@ -81,6 +84,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "limited-riserva",
+    family: "riserva-syrah",
     name: "Isola Riserva",
     type: "Dry red wine",
     category: "Limited",
@@ -100,6 +104,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "limited-rosato",
+    family: "rosato",
     name: "Isola Rosato Limited",
     type: "Dry rose wine",
     category: "Limited",
@@ -118,6 +123,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "limited-rosso",
+    family: "rosso",
     name: "Isola Rosso Limited",
     type: "Dry red wine",
     category: "Limited",
@@ -136,6 +142,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-bianco",
+    family: "bianco",
     name: "Bianco",
     type: "Dry white wine",
     category: "Standard",
@@ -154,6 +161,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-bianco-raw",
+    family: "bianco-raw",
     name: "Bianco Raw",
     type: "Natural dry white wine",
     category: "Standard",
@@ -172,6 +180,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-moscato-dolce-reg",
+    family: "moscato-dolce",
     name: "Moscato Dolce",
     type: "Medium sweet & semi-sparkling white wine",
     category: "Standard",
@@ -190,6 +199,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-rosato-reg",
+    family: "rosato",
     name: "Rosato",
     type: "Dry rose wine",
     category: "Standard",
@@ -208,6 +218,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-rosso-raw",
+    family: "rosso-raw",
     name: "Rosso Raw",
     type: "Natural dry red wine",
     category: "Standard",
@@ -226,6 +237,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-rosso-reg",
+    family: "rosso",
     name: "Rosso",
     type: "Dry red wine",
     category: "Standard",
@@ -244,6 +256,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-rubino-dolce",
+    family: "rubino-dolce",
     name: "Rubino Dolce",
     type: "Medium sweet & semi-sparkling red wine",
     category: "Standard",
@@ -262,6 +275,7 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "standar-syrah-riserve",
+    family: "riserva-syrah",
     name: "Riserva Syrah",
     type: "Dry red wine",
     category: "Standard",
@@ -281,7 +295,8 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "small-isola-1",
-    name: "Isola Small Batch No. 01",
+    family: "rosso",
+    name: "Isola Small 01",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola.jpg",
@@ -299,7 +314,8 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "small-isola-2",
-    name: "Isola Small Batch No. 02",
+    family: "bianco",
+    name: "Isola Small 02",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola2.jpg",
@@ -317,7 +333,8 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "small-isola-3",
-    name: "Isola Small Batch No. 03",
+    family: "rubino-dolce",
+    name: "Isola Small 03",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola3.jpg",
@@ -335,7 +352,8 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "small-isola-4",
-    name: "Isola Small Batch No. 04",
+    family: "rosato",
+    name: "Isola Small 04",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola4.jpg",
@@ -353,7 +371,8 @@ export const WINES: WineItemData[] = [
   },
   {
     id: "small-isola-5",
-    name: "Isola Small Batch No. 05",
+    family: "bianco-raw",
+    name: "Isola Small 05",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola5.jpg",
@@ -370,3 +389,27 @@ export const WINES: WineItemData[] = [
       "Aperitif, light seafood, vegetables, white meats, or relaxed tasting.",
   },
 ];
+
+const CATEGORY_ORDER: Record<WineCategory, number> = {
+  Standard: 0,
+  Limited: 1,
+  Small: 2,
+};
+
+const VARIANTS_BY_FAMILY = new Map<string, WineItemData[]>();
+
+[...WINE_VARIANTS]
+  .sort((a, b) => CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category])
+  .forEach((wine) => {
+    const list = VARIANTS_BY_FAMILY.get(wine.family) ?? [];
+    list.push(wine);
+    VARIANTS_BY_FAMILY.set(wine.family, list);
+  });
+
+export const WINES: WineItemData[] = Array.from(
+  VARIANTS_BY_FAMILY.values(),
+  (variants) => variants[0],
+);
+
+export const getWineVariants = (wine: WineItemData): WineItemData[] =>
+  VARIANTS_BY_FAMILY.get(wine.family) ?? [wine];

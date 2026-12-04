@@ -36,7 +36,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "Red grape",
     description:
       "A dark-skinned Italian grape known for its aromatic, fruit-forward character.",
-    image: null,
+    image: "/assets/imgs/background/vineyards/Malvasianera.png",
     imageAlt: "Malvasia Nera grapes on the vine",
   },
   {
@@ -45,7 +45,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "Red grape",
     description:
       "A classic red grape that thrives in warm climates, giving deep colour and structure.",
-    image: null,
+    image: "/assets/imgs/background/vineyards/syrahgrapes.png",
     imageAlt: "Syrah grapes on the vine",
   },
   {
@@ -54,7 +54,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "Aromatic grape",
     description:
       "An aromatic grape with the distinctive perfume of the muscat family.",
-    image: null,
+    image: "/assets/imgs/background/vineyards/muscatbleugrape.png",
     imageAlt: "Muscat Bleu grapes on the vine",
   },
   {
@@ -63,8 +63,17 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "White grape",
     description:
       "A versatile white grape with bright acidity and a fresh, fruity character.",
-    image: "/assets/imgs/Vineyards/anggur.webp",
+    image: "/assets/imgs/background/vineyards/cheninblancgrape.png",
     imageAlt: "Chenin Blanc grapes on the vine",
+  },
+  {
+    id: "muscat-vallier",
+    name: "Muscat St Vallier",
+    type: "White grape",
+    description:
+      "A white grape variety with green berries and a distinctive French varietal heritage.",
+    image: "/assets/imgs/background/vineyards/muscatstvaliergrape.png",
+    imageAlt: "Muscat St Vallier grapes on the vine",
   },
 ];
 
@@ -79,7 +88,8 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
       "Together they follow organic principles and the highest European standards, in the vineyard as in the winery.",
     ],
     image: "/assets/imgs/Vineyards/poto4.webp",
-    imageAlt: "A Balinese vineyard worker and an Italian winemaker picking grapes together",
+    imageAlt:
+      "A Balinese vineyard worker and an Italian winemaker picking grapes together",
   },
   {
     id: "concept-of-terroir",

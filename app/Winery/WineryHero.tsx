@@ -95,7 +95,7 @@ export default function WineryHero() {
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
-        className="relative h-svh min-h-[34rem] w-full overflow-hidden rounded-b-[15px] bg-[#1E2A21]"
+        className="relative h-svh min-h-[34rem] w-full  bg-[#1E2A21]"
       >
         <motion.div
           key={`bg-${pathname}`}

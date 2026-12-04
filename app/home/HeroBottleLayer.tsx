@@ -12,7 +12,7 @@ export default function HeroBottleLayer({ bottleRef }: HeroBottleLayerProps) {
     <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-center">
       <div ref={bottleRef} className="-mb-[7svh] will-change-transform">
         <Image
-          src="/assets/imgs/botol/isolabottle3.png"
+          src="/assets/imgs/botol/standar/StandarRubinoDolce.png"
           alt="Isola Wine bottle"
           width={600}
           height={1800}
