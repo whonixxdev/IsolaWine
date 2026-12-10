@@ -36,7 +36,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "Red grape",
     description:
       "A dark-skinned Italian grape known for its aromatic, fruit-forward character.",
-    image: "/assets/imgs/background/vineyards/Malvasianera.png",
+    image: "/assets/imgs/Background/vineyards/Malvasianera.png",
     imageAlt: "Malvasia Nera grapes on the vine",
   },
   {
@@ -45,7 +45,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "Red grape",
     description:
       "A classic red grape that thrives in warm climates, giving deep colour and structure.",
-    image: "/assets/imgs/background/vineyards/syrahgrapes.png",
+    image: "/assets/imgs/Background/vineyards/syrahgrapes.png",
     imageAlt: "Syrah grapes on the vine",
   },
   {
@@ -54,7 +54,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "Aromatic grape",
     description:
       "An aromatic grape with the distinctive perfume of the muscat family.",
-    image: "/assets/imgs/background/vineyards/muscatbleugrape.png",
+    image: "/assets/imgs/Background/vineyards/muscatbleugrape.png",
     imageAlt: "Muscat Bleu grapes on the vine",
   },
   {
@@ -63,7 +63,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "White grape",
     description:
       "A versatile white grape with bright acidity and a fresh, fruity character.",
-    image: "/assets/imgs/background/vineyards/cheninblancgrape.png",
+    image: "/assets/imgs/Background/vineyards/cheninblancgrape.png",
     imageAlt: "Chenin Blanc grapes on the vine",
   },
   {
@@ -72,7 +72,7 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     type: "White grape",
     description:
       "A white grape variety with green berries and a distinctive French varietal heritage.",
-    image: "/assets/imgs/background/vineyards/muscatstvaliergrape.png",
+    image: "/assets/imgs/Background/vineyards/muscatstvaliergrape.png",
     imageAlt: "Muscat St Vallier grapes on the vine",
   },
 ];
