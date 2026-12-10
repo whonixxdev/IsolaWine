@@ -12,7 +12,7 @@ interface StoryPoint {
   text: string;
 }
 
-const STORY_IMAGE = "/assets/imgs/Background/about/BackgroundAboutHome.png";
+const STORY_IMAGE = "/assets/imgs/Background/about/BackgroundAboutHome.jpg";
 const STORY_LINK = "/About";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -34,9 +34,9 @@ const STORY_POINTS: StoryPoint[] = [
   },
   {
     number: "04",
-    title: "Less Correction",
-    text: ""
-  }
+    title: "Concept of Terroir",
+    text: "Our wines reflect Bali’s unique terroir, shaped by volcanic soil, sunlight, climate, and landscape.",
+  },
 ];
 
 export default function SectionAboutHome() {
@@ -52,9 +52,7 @@ export default function SectionAboutHome() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: reduce
-        ? { duration: 0.15 }
-        : { duration: 0.8, ease: EASE },
+      transition: reduce ? { duration: 0.15 } : { duration: 0.8, ease: EASE },
     },
   };
 

@@ -149,7 +149,7 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
     title: "Concept of Terroir",
     paragraphs: [
       "Terroir is everything that shapes a vine: the soil, the climate, the landscape, and the people who tend it.",
-      "We craft unique Balinese wines driven by the concept of terroir; our volcanic soil, sun exposure, wind, climate, and topography create an intense and unique character in the grapes grown and wine produced. Our goal is to perfect this process, delivering the best to wine lovers worldwide.",
+      "We craft unique Balinese wines driven by the concept of terroir our volcanic soil, sun exposure, wind, climate, and topography create an intense and unique character in the grapes grown and wine produced. Our goal is to perfect this process, delivering the best to wine lovers worldwide.",
     ],
     image: "/assets/imgs/Vineyards/poto2.webp",
     imageAlt: "A vineyard worker holding a bunch of freshly picked grapes",
