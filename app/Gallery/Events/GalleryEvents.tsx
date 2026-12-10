@@ -8,7 +8,7 @@ const imageDirectory = path.join(
   "public",
   "assets",
   "imgs",
-  "Tours",
+  "event",
 );
 
 function getTourImages(): string[] {
@@ -20,7 +20,7 @@ function getTourImages(): string[] {
     .readdirSync(imageDirectory)
     .filter((file) => /\.(jpe?g|png|webp|avif)$/i.test(file))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((file) => `/assets/imgs/Tours/${encodeURIComponent(file)}`);
+    .map((file) => `/assets/imgs/event/${encodeURIComponent(file)}`);
 
   if (files.length === 0) return [];
 
