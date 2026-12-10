@@ -245,11 +245,11 @@ export default function Footer() {
           <p
             className={`${cormorant.className} mt-6 text-[32px] font-light italic leading-tight text-[#C49A3C] md:text-[34px]`}
           >
-            Italian wine made in Bali
+            Buleleng Coast Wine
           </p>
 
           <p className="mt-5 max-w-[320px] text-[16px] font-light leading-[26px] text-[#F8F6EF]/70">
-            Grown, fermented and bottled 100% in Bali, following strict Italian
+            Grown, fermented, and bottled 100% in Buleleng Coast, North of Bali, following Italian
             organic winemaking traditions.
           </p>
         </motion.div>

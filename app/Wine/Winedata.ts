@@ -23,10 +23,10 @@ export interface WineItemData {
 }
 
 export const WINE_HERO = {
-  eyebrow: "Our Collection",
-  title: "Wine",
+  eyebrow: "Our",
+  title: "Wines",
   description:
-    "Every Isola wine is grown and made in Bali to Italian standards. Choose a selection to see its grape varieties, character, serving details, and how to order.",
+    "Every Isola wine is grown and made in Bali to International standards. Choose a selection to see its grape varieties, character, serving details, and how to order.",
 } as const;
 
 export const WINE_FILTERS: readonly WineFilterValue[] = [

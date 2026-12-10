@@ -5,9 +5,10 @@ import AboutHero from "./AboutHero";
 import AboutMission from "./AboutMission";
 import AboutStory from "./AboutStory";
 import AboutTimeline from "./AboutTimeline";
+import AboutWelcome from "./AboutWelcome";
 
 export const metadata: Metadata = {
-  title: "About | Isola Wine",
+  title: "About",
   description:
     "Discover the mission, timeline, and Italian winemaking heritage behind Isola Wine in Bali, Indonesia.",
 };
@@ -21,7 +22,11 @@ export default function AboutPage() {
           <AboutMission />
           <AboutTimeline />
           <SectionProgressDivider className="mb-1" />
-          <AboutStory />
+          <AboutWelcome />
+          <div className="-scale-x-100">
+            <SectionProgressDivider className="mb-1" />
+          </div>
+          <AboutStory />  
         </div>
       </AboutBackground>
     </main>

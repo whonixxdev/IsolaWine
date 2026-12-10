@@ -31,14 +31,6 @@ const REPLAY_VIEWPORT = { once: false, amount: "some" as const };
 const eyebrowClass =
   "flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] sm:text-[11px] lg:text-[12px]";
 
-const footerTextClass =
-  "text-[10px] font-medium uppercase tracking-[0.22em] sm:text-[11px] lg:text-[12px] lg:tracking-[0.26em]";
-
-const sideTextClass =
-  "text-[11px] font-medium uppercase tracking-[0.3em] [writing-mode:vertical-rl]";
-
-const cornerClass = "absolute h-4 w-4 border-[#C49A3C] lg:h-6 lg:w-6";
-
 const titleGroup: Variants = {
   hidden: {},
   visible: { transition: { delayChildren: 0.2, staggerChildren: 0.09 } },
@@ -95,7 +87,7 @@ export default function WineryHero() {
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
-        className="relative h-svh min-h-[34rem] w-full  bg-[#1E2A21]"
+        className="relative h-svh min-h-[34rem] w-full bg-[#1E2A21]"
       >
         <motion.div
           key={`bg-${pathname}`}
@@ -116,57 +108,6 @@ export default function WineryHero() {
         </motion.div>
 
         <div aria-hidden="true" className="absolute inset-0 bg-[#1E2A21]/30" />
-{/* 
-        <motion.div
-          key={`frame-${pathname}`}
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
-          className="pointer-events-none absolute inset-3 z-10 border border-[#F8F6EF]/25 sm:inset-5 lg:inset-8"
-        >
-          <span
-            className={`${cornerClass} -left-px -top-px border-l border-t`}
-          />
-          <span
-            className={`${cornerClass} -right-px -top-px border-r border-t`}
-          />
-          <span
-            className={`${cornerClass} -bottom-px -left-px border-b border-l`}
-          />
-          <span
-            className={`${cornerClass} -bottom-px -right-px border-b border-r`}
-          />
-        </motion.div> */}
-
-        <motion.div
-          key={`side-left-${pathname}`}
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
-          className={`${labelFont.className} absolute left-11 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-5 text-[#F8F6EF] lg:flex`}
-        >
-          <span className="h-12 w-px bg-[#C49A3C]" />
-          <span className={`${sideTextClass} rotate-180`}>
-            Pure Italian Wine
-          </span>
-        </motion.div>
-
-        <motion.div
-          key={`side-right-${pathname}`}
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
-          className={`${labelFont.className} absolute right-11 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-5 text-[#F8F6EF] lg:flex`}
-        >
-          <span className={sideTextClass}>Italian craft · island sunsets</span>
-          <span className="h-12 w-px bg-[#C49A3C]" />
-        </motion.div>
 
         <motion.div
           style={
@@ -234,35 +175,15 @@ export default function WineryHero() {
             initial="hidden"
             whileInView="visible"
             viewport={REPLAY_VIEWPORT}
-            className={`${labelFont.className} absolute inset-x-0 bottom-0 px-[6vw] pb-10 lg:px-[4vw] lg:pb-[7svh]`}
+            className={`${labelFont.className} absolute inset-x-0 bottom-0 flex justify-center px-[6vw] pb-10 lg:px-[4vw] lg:pb-[7svh]`}
           >
-            <div className="grid grid-cols-2 items-start gap-y-7 lg:grid-cols-3">
-              <motion.p
-                variants={fadeUp}
-                className={`${footerTextClass} justify-self-start text-left`}
-              >
-                Bali, Indonesia
-              </motion.p>
-
-              <motion.p
-                variants={fadeUp}
-                aria-hidden="true"
-                className="order-last col-span-2 -mr-[0.34em] justify-self-center text-[11px] font-normal uppercase tracking-[0.34em] sm:text-[12px] lg:order-none lg:col-span-1 lg:text-[13px]"
-              >
-                Scroll
-              </motion.p>
-
-              <motion.p
-                variants={fadeUp}
-                className={`${footerTextClass} justify-self-end text-right`}
-              >
-                Organic
-                <span aria-hidden="true" className="mx-[0.8em]">
-                  ·
-                </span>
-                Small batch
-              </motion.p>
-            </div>
+            <motion.p
+              variants={fadeUp}
+              aria-hidden="true"
+              className="-mr-[0.34em] text-[11px] font-normal uppercase tracking-[0.34em] sm:text-[12px] lg:text-[13px]"
+            >
+              Scroll
+            </motion.p>
           </motion.div>
         </motion.div>
       </section>

@@ -1,7 +1,8 @@
 "use client";
 
+import { Fragment } from "react";
 import { Cormorant_Garamond, Jost } from "next/font/google";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { usePathname } from "next/navigation";
 
 const titleFont = Cormorant_Garamond({
@@ -22,7 +23,13 @@ interface TextTitleProps {
   as?: HeadingTag;
   className?: string;
   titleClassName?: string;
+  staggerDelay?: number;
 }
+
+const containerVariants: Variants = {
+  hidden: {},
+  visible: {},
+};
 
 export default function TextTitle({
   eyebrow,
@@ -30,30 +37,30 @@ export default function TextTitle({
   as: Heading = "h2",
   className = "",
   titleClassName = "",
+  staggerDelay = 0.07,
 }: TextTitleProps) {
   const pathname = usePathname();
 
-  const letters = title.split("");
+  const words = title.split(" ");
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.07,
-      },
-    },
-  };
+  const wordStarts = words.reduce<number[]>((starts, _word, index) => {
+    starts.push(
+      index === 0 ? 0 : starts[index - 1] + words[index - 1].length + 1,
+    );
+    return starts;
+  }, []);
 
-  const letterVariants = {
+  const letterVariants: Variants = {
     hidden: { opacity: 0, y: 12 },
-    visible: {
+    visible: (index: number) => ({
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.4,
+        delay: index * staggerDelay,
         ease: [0.22, 1, 0.36, 1] as const,
       },
-    },
+    }),
   };
 
   return (
@@ -96,14 +103,24 @@ export default function TextTitle({
           animate="visible"
           className="inline-flex flex-wrap justify-center"
         >
-          {letters.map((char, index) => (
-            <motion.span
-              key={index}
-              variants={letterVariants}
-              className="inline-block whitespace-pre"
-            >
-              {char}
-            </motion.span>
+          {words.map((word, wordIndex) => (
+            <Fragment key={`${word}-${wordIndex}`}>
+              <span className="inline-flex whitespace-nowrap">
+                {word.split("").map((char, charIndex) => (
+                  <motion.span
+                    key={charIndex}
+                    custom={wordStarts[wordIndex] + charIndex}
+                    variants={letterVariants}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+              {wordIndex < words.length - 1 ? (
+                <span className="inline-block whitespace-pre">{" "}</span>
+              ) : null}
+            </Fragment>
           ))}
         </motion.span>
       </Heading>

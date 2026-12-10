@@ -43,10 +43,14 @@ export default function StockistsGrid({ online, offline }: StockistsGridProps) {
     <section className="relative w-full bg-[#F8F6EF] pb-16 pt-16 text-[#1E2A21] sm:pb-20 sm:pt-20 lg:pb-28 lg:pt-28">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-[6vw] text-center lg:px-[4.5vw]">
         <div className="flex justify-center text-center [&_:is(h1,h2,h3,h4)]:text-[clamp(2rem,6.5vw,2.75rem)]! [&_:is(h1,h2,h3,h4)]:leading-[1.1]!">
-          <TextTitle eyebrow="Stockists" title="Where to find us" as="h2" />
+          <TextTitle
+            eyebrow="Where to find us"
+            title="Find Isola Wine"
+            as="h2"
+          />
         </div>
         <p className="mt-3.5 max-w-[48ch] text-[12.5px] leading-[1.6] text-[#1E2A21]/65 sm:text-[13px]">
-          Find our bottles online and at selected stores across Bali.
+          Where you can find Isola Wine online and at selected places across Bali.
         </p>
       </div>
 

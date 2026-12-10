@@ -22,31 +22,24 @@ export default function AboutStory({ children }: AboutStoryProps) {
         </div>
 
         <div>
-          <TextTitle eyebrow="Bali & Sicily" title="Our Story" as="h2" />
+          <TextTitle eyebrow="Bali & Italy" title="Our Story" as="h2" />
 
           <div
             className={`${bodyFont.className} mt-8 text-sm font-light leading-relaxed text-[#1E2A21]`}
           >
-            <p className="pb-5">
-              <span className="font-semibold">Cantine Balita</span> is a
-              Balinese boutique winery that specializes in growing high-quality
-              grapes, by combining Italian viticulture knowledge with Balinese
+            <p>
+              <span className="font-semibold">Isola Wine</span> is a Balinese
+              boutique winery that specializes in growing high-quality grapes by
+              combining Italian viticulture knowledge with Balinese
               agricultural traditions.
-            </p>
-
-            <p className="border-t border-[#1E2A21]/40 py-5">
-              <span className="font-semibold">Cantine</span> means wineries in Italian which are the places 
-              where the wine is produced, stored, and aged.{" "}
-              <span className="font-semibold"> <br />Balita</span> the idea of Balita represent the 
-              partnership between bali and italy.
-            </p>
-
-            <p className="border-t border-[#1E2A21]/40 pt-5">
-              <span className="font-semibold">Isola Wine</span> is a Balinese boutieque winery that specialises in growing high quality grapes by combining italian viticulture knowlegde with Balinese agriculture traditions.{" "} <br/>
-              <span className="font-semibold">Isola Wine</span> project started in 2012 with a simpel goal - 
-              to produce international quality wine in tropical climate the journey, however, was challenging - 
-              it took 2 Years of agrucultural development and experimentation for the team to create a brand new agronomy program that could match the standar 
-              needed to produce first experimental batches of isola wine in 2014.
+              <br />
+              <span className="font-semibold">The Isola Wine project</span>{" "}
+              started in 2012 with a simple goal: to produce
+              international-quality wine in a tropical climate. The journey,
+              however, was challenging: it took two years of agricultural
+              development and experimentation for the team to create a
+              brand-new agronomy program that could match the standard needed
+              to produce the first experimental batches of Isola Wine in 2014.
             </p>
           </div>
         </div>

@@ -19,19 +19,24 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const STORY_POINTS: StoryPoint[] = [
   {
     number: "01",
-    title: "Organic",
+    title: "Organic Vision",
     text: "Grapes grown with environmentally conscious methods.",
   },
   {
     number: "02",
-    title: "Small batch",
+    title: "Less is More",
     text: "A boutique winery focused on quality, not volume.",
   },
   {
     number: "03",
-    title: "Light touch",
+    title: "Sustainability",
     text: "Paper labels, and waste returned to the vineyard.",
   },
+  {
+    number: "04",
+    title: "Less Correction",
+    text: ""
+  }
 ];
 
 export default function SectionAboutHome() {
@@ -84,8 +89,8 @@ export default function SectionAboutHome() {
             variants={itemVariants}
             className="mt-6 max-w-[46ch] text-base leading-[1.65] text-[#1E2A21]/80"
           >
-            Isola is a boutique winery in North Bali. Italian winemaking
-            knowledge meets Balinese farming, on an island that shares its
+            Isola is a boutique winery in the North of Bali. Italian winemaking
+            knowledge meets Balinese viticulture, on an island that shares its
             volcanic soil and warm climate with Sicily.
           </motion.p>
 

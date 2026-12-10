@@ -25,7 +25,7 @@ const MILESTONES: Milestone[] = [
     label: "2014",
     side: "left",
     description:
-      "was the year we released our first and limited batch of wine to the market. Two years of relentless experimentation, research, and development, as well as an iron will to succeed without compromising our non-negotiable quality standards, were required to reach this milestone in our history.",
+      "was the year we released our first and limited batch of wine to the market. Two years of relentless experimentation, research, and development, as well as an iron will to succeed without compromising our non-negotiable quality, were required to reach this milestone in our history.",
     logo: "/assets/logo/LogoPura.png",
     logoAlt: "Balinese temple illustration",
   },

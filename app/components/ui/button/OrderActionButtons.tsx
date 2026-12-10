@@ -7,8 +7,8 @@ const buttonFont = Jost({
   weight: ["400", "500"],
 });
 
-export const WHATSAPP_NUMBER = "6280000000000";
-export const ORDER_EMAIL = "orders@isolawine.com";
+export const WHATSAPP_NUMBER = "+628113970062";
+export const ORDER_EMAIL = "info@cantinebalitawine.com";
 
 interface OrderActionButtonsProps {
   productNumber: string;

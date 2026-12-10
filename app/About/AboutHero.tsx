@@ -28,18 +28,9 @@ const TITLE_LETTERS = "ISOLA".split("");
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const REPLAY_VIEWPORT = { once: false, amount: "some" as const };
 
-const footerTextClass =
-  "text-[10px] font-medium uppercase tracking-[0.22em] text-[#F8F6EF]/80 sm:text-[11px] lg:text-[11px] lg:tracking-[0.28em]";
-
-const sideTextClass =
-  "text-[10px] font-medium uppercase tracking-[0.32em] text-[#F8F6EF]/75 [writing-mode:vertical-rl]";
-
-const cornerClass =
-  "absolute h-3.5 w-3.5 border-[#C49A3C]/70 lg:h-5 lg:w-5";
-
 const titleGroup: Variants = {
   hidden: {},
-  visible: { transition: { delayChildren: 0.18, staggerChildren: 0.08 } },
+  visible: { transition: { delayChildren: 0.14, staggerChildren: 0.06 } },
 };
 
 const letterRise: Variants = {
@@ -47,18 +38,18 @@ const letterRise: Variants = {
   visible: {
     y: "0%",
     opacity: 1,
-    transition: { duration: 0.9, ease: EASE },
+    transition: { duration: 0.75, ease: EASE },
   },
 };
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
 const footerGroup: Variants = {
   hidden: {},
-  visible: { transition: { delayChildren: 0.55, staggerChildren: 0.1 } },
+  visible: { transition: { delayChildren: 0.4, staggerChildren: 0.08 } },
 };
 
 const subscribeDesktop = (callback: () => void) => {
@@ -100,7 +91,7 @@ export default function AboutHero() {
           initial={{ scale: 1.06 }}
           whileInView={{ scale: 1 }}
           viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 1.5, ease: EASE }}
+          transition={{ duration: 1.35, ease: EASE }}
           className="absolute inset-0 will-change-transform"
         >
           <Image
@@ -122,57 +113,6 @@ export default function AboutHero() {
           className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(21,30,23,0.42)_0%,rgba(21,30,23,0.12)_65%,rgba(21,30,23,0.45)_100%)]"
         />
 
-        {/* <motion.div
-          key={`frame-${pathname}`}
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
-          className="pointer-events-none absolute inset-4 z-10 border border-[#F8F6EF]/15 sm:inset-6 lg:inset-9"
-        >
-          <span
-            className={`${cornerClass} -left-px -top-px border-l border-t`}
-          />
-          <span
-            className={`${cornerClass} -right-px -top-px border-r border-t`}
-          />
-          <span
-            className={`${cornerClass} -bottom-px -left-px border-b border-l`}
-          />
-          <span
-            className={`${cornerClass} -bottom-px -right-px border-b border-r`}
-          />
-        </motion.div> */}
-
-        <motion.div
-          key={`side-left-${pathname}`}
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
-          className={`${labelFont.className} absolute left-12 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 lg:flex`}
-        >
-          <span className="h-10 w-px bg-[#C49A3C]/75" />
-          <span className={`${sideTextClass} rotate-180`}>
-            Pure Italian Wine
-          </span>
-        </motion.div>
-
-        <motion.div
-          key={`side-right-${pathname}`}
-          aria-hidden="true"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={REPLAY_VIEWPORT}
-          transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
-          className={`${labelFont.className} absolute right-12 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 lg:flex`}
-        >
-          <span className={sideTextClass}>Italian craft · island sunsets</span>
-          <span className="h-10 w-px bg-[#C49A3C]/75" />
-        </motion.div>
-
         <motion.div
           style={
             isDesktop ? { opacity: contentOpacity, y: contentY } : undefined
@@ -191,7 +131,7 @@ export default function AboutHero() {
               <span
                 className={`${labelFont.className} mb-3 text-[10px] font-medium uppercase tracking-[0.34em] text-[#E3C27A] sm:text-[11px]`}
               >
-                Heritage & Terroir
+                Quality Balinese Wine
               </span>
 
               <h1
@@ -245,35 +185,15 @@ export default function AboutHero() {
             initial="hidden"
             whileInView="visible"
             viewport={REPLAY_VIEWPORT}
-            className={`${labelFont.className} absolute inset-x-0 bottom-0 px-[7vw] pb-9 lg:px-[5vw] lg:pb-[6svh]`}
+            className={`${labelFont.className} absolute inset-x-0 bottom-0 flex justify-center px-[7vw] pb-9 lg:px-[5vw] lg:pb-[6svh]`}
           >
-            <div className="grid grid-cols-2 items-center gap-y-6 lg:grid-cols-3">
-              <motion.p
-                variants={fadeUp}
-                className={`${footerTextClass} justify-self-start text-left`}
-              >
-                Bali, Indonesia
-              </motion.p>
-
-              <motion.p
-                variants={fadeUp}
-                aria-hidden="true"
-                className="order-last col-span-2 -mr-[0.34em] justify-self-center text-[10px] font-normal uppercase tracking-[0.36em] text-[#F8F6EF]/75 sm:text-[11px] lg:order-none lg:col-span-1 lg:text-[12px]"
-              >
-                Scroll
-              </motion.p>
-
-              <motion.p
-                variants={fadeUp}
-                className={`${footerTextClass} justify-self-end text-right`}
-              >
-                Organic
-                <span aria-hidden="true" className="mx-[0.8em] text-[#C49A3C]">
-                  ·
-                </span>
-                Small batch
-              </motion.p>
-            </div>
+            <motion.p
+              variants={fadeUp}
+              aria-hidden="true"
+              className="-mr-[0.36em] text-[10px] font-normal uppercase tracking-[0.36em] text-[#F8F6EF]/75 sm:text-[11px] lg:text-[12px]"
+            >
+              Scroll
+            </motion.p>
           </motion.div>
         </motion.div>
       </section>

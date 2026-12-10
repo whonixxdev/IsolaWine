@@ -4,7 +4,7 @@ import { useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -16,7 +16,7 @@ import {
 import MagneticWrapper from "../components/animations/Magnetic/MagneticWrapper";
 import OurStoryButton from "../components/ui/button/OurStoryButton";
 import DiscoverOurWinesButton from "../components/ui/button/DiscoverOurWinesButton";
-import { SERIF_FONT, WINE_SHOWCASE } from "./home-hero.data";
+import { SERIF_FONT, WINE_SHOWCASE, type WineShowcaseItem } from "./home-hero.data";
 
 interface HeroRelaxSectionProps {
   relaxRef: RefObject<HTMLDivElement | null>;
@@ -31,6 +31,36 @@ const TEXT_EASE_OUT: [number, number, number, number] = [0.64, 0, 0.78, 0];
 const TRACK_STEP = "-33.3333%";
 const SWIPE_DISTANCE = 60;
 const SWIPE_VELOCITY = 400;
+
+const STANDARD_BOTTLE_MAP: Record<string, string> = {
+  rosso: "/assets/imgs/botol/standar/StandarRossoreg.png",
+  bianco: "/assets/imgs/botol/standar/StandarBianco.png",
+  rosato: "/assets/imgs/botol/standar/StandarRosatoreg.png",
+  "moscato-dolce": "/assets/imgs/botol/standar/StandarMoscatoDolcereg.png",
+  "moscato dolce": "/assets/imgs/botol/standar/StandarMoscatoDolcereg.png",
+  riserva: "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
+  "syrah riserva": "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
+  "rubino dolce": "/assets/imgs/botol/standar/StandarRubinoDolce.png",
+};
+
+function resolveStandardWine(wine: WineShowcaseItem): WineShowcaseItem {
+  const normalizedKey = `${wine.id} ${wine.title}`.toLowerCase();
+  const matchedEntry = Object.entries(STANDARD_BOTTLE_MAP).find(([key]) =>
+    normalizedKey.includes(key),
+  );
+  const standardImage = matchedEntry
+    ? matchedEntry[1]
+    : wine.image.replace(/\/limited\//i, "/standar/");
+  const cleanTitle = wine.title.replace(/\blimited(\s+edition)?\b/gi, "").trim();
+
+  return {
+    ...wine,
+    title: cleanTitle || wine.title,
+    image: standardImage,
+    note: "See details",
+    href: "/Wine",
+  };
+}
 
 const createInfoGroupVariants = (reduce: boolean): Variants => ({
   enter: {},
@@ -68,7 +98,8 @@ export default function HeroRelaxSection({
   const infoGroupVariants = createInfoGroupVariants(reduce);
   const infoItemVariants = createInfoItemVariants(reduce);
 
-  const totalWines = WINE_SHOWCASE.length;
+  const standardWines = WINE_SHOWCASE.map(resolveStandardWine);
+  const totalWines = standardWines.length;
   const [startIndex, setStartIndex] = useState(0);
   const [textIndex, setTextIndex] = useState(0);
   const [isSliding, setIsSliding] = useState(false);
@@ -76,10 +107,10 @@ export default function HeroRelaxSection({
   const trackControls = useAnimationControls();
 
   const trackWines = [0, 1, 2].map(
-    (offset) => WINE_SHOWCASE[(startIndex + offset) % totalWines],
+    (offset) => standardWines[(startIndex + offset) % totalWines],
   );
   const textWines = [0, 1].map(
-    (offset) => WINE_SHOWCASE[(textIndex + offset) % totalWines],
+    (offset) => standardWines[(textIndex + offset) % totalWines],
   );
 
   const handleNextWine = async () => {
@@ -167,15 +198,15 @@ export default function HeroRelaxSection({
             >
               Wines from
               <br />
-              North Bali
+              Buleleng Coast
             </h1>
 
             <p
               data-relax
               className="mt-3 max-w-[44ch] text-sm leading-[1.6] text-[#1E2A21]/80 [@media(max-height:600px)]:hidden sm:mt-5 sm:text-[15.5px] sm:leading-[1.65] lg:mt-7 lg:text-[16.5px]"
             >
-              Isola means island in Italian. Our wines are grown in Buleleng,
-              North Bali, and made with Italian winemaking knowledge.
+              Isola means island in Italian. Our wines are grown in Buleleng Coast,
+              North of Bali, and made with Italian winemaking knowledge.
             </p>
 
             <div data-relax className="mt-4 sm:mt-8 lg:mt-12">
@@ -273,7 +304,11 @@ export default function HeroRelaxSection({
                     ref={slot === 0 ? landingRef : undefined}
                     className="flex h-full w-1/3 items-center justify-center px-2 py-2 sm:py-4"
                   >
-                    <div className="relative flex h-[26svh] w-full items-center justify-center sm:h-[32svh] md:h-[34svh] lg:h-[62svh]">
+                    <Link
+                      href="/Wine"
+                      aria-label={wine.title}
+                      className="relative flex h-[26svh] w-full items-center justify-center sm:h-[32svh] md:h-[34svh] lg:h-[62svh]"
+                    >
                       <Image
                         src={wine.image}
                         alt={wine.alt}
@@ -283,7 +318,7 @@ export default function HeroRelaxSection({
                         draggable={false}
                         className="h-full w-auto max-w-full select-none object-contain"
                       />
-                    </div>
+                    </Link>
                   </div>
                 ))}
               </motion.div>
@@ -314,7 +349,7 @@ export default function HeroRelaxSection({
           <div data-relax className="grid grid-cols-2">
             {textWines.map((wine, column) => (
               <div key={column} className="px-3.5 pb-3 sm:px-6 sm:pb-6 lg:px-8">
-                <div className="min-h-[5.5rem] border-t border-[#1E2A21]/15 pt-3 sm:min-h-[6rem] lg:min-h-[4.75rem] lg:pt-3.5">
+                <div className="min-h-[5.5rem] border-t border-[#1E2A21]/15 pt-3 sm:min-h-[6rem] lg:min-h-[5.25rem] lg:pt-4">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={wine.id}
@@ -325,29 +360,32 @@ export default function HeroRelaxSection({
                     >
                       <motion.p
                         variants={infoItemVariants}
-                        className="text-sm font-normal leading-snug text-[#1E2A21] lg:text-[12.5px]"
+                        className="text-sm font-normal leading-snug text-[#1E2A21] lg:text-[13.5px]"
                       >
                         {wine.title}
                       </motion.p>
                       <motion.div
                         variants={infoItemVariants}
-                        className="mt-2 flex items-center justify-between gap-2 lg:mt-3"
+                        className="mt-2.5 flex items-center justify-between gap-2 lg:mt-3"
                       >
                         <span className="text-xs text-[#1E2A21]/75">
                           {wine.note}
                         </span>
-                        <Link
-                          href={wine.href}
-                          aria-label={`View details for ${wine.title}`}
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1E2A21]/45 text-sm leading-none text-[#1E2A21] transition-colors duration-300 hover:border-[#1E2A21] hover:bg-[#1E2A21] hover:text-[#F8F6EF] lg:h-6 lg:w-6 lg:text-[12px]"
-                        >
-                          <span aria-hidden="true" className="lg:hidden">
-                            →
-                          </span>
-                          <span aria-hidden="true" className="hidden lg:inline">
-                            +
-                          </span>
-                        </Link>
+                        <MagneticWrapper range={0.25}>
+                          <div className="-m-2 p-2">
+                            <Link
+                              href="/Wine"
+                              aria-label={`View ${wine.title} on Wine page`}
+                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#1E2A21]/60 bg-[#F8F6EF] text-[#1E2A21] transition-colors duration-300 hover:border-[#1E2A21] hover:bg-[#1E2A21] hover:text-[#F8F6EF]"
+                            >
+                              <ShoppingBag
+                                aria-hidden="true"
+                                strokeWidth={1.65}
+                                className="h-4 w-4"
+                              />
+                            </Link>
+                          </div>
+                        </MagneticWrapper>
                       </motion.div>
                     </motion.div>
                   </AnimatePresence>

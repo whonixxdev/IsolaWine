@@ -83,22 +83,20 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
     eyebrow: "Italy meets Bali",
     title: "Italian Knowledge and Balinese Tradition",
     paragraphs: [
-      "Our vineyards are tended by a local Balinese team, working alongside our Sicilian winemaker, Giacomo Anselmi, who personally trains our staff.",
+      "Our vineyards are tended by a local Balinese team, working alongside our Sicilian viticulturist, Giacomo Anselmi, who personally trains our staff.",
       "Italian know-how guides the way we care for the vines, while the daily experience of our Balinese team shapes how that knowledge is applied to the island’s land and climate.",
-      "Together they follow organic principles and the highest European standards, in the vineyard as in the winery.",
     ],
     image: "/assets/imgs/Vineyards/poto4.webp",
     imageAlt:
-      "A Balinese vineyard worker and an Italian winemaker picking grapes together",
+      "A Balinese vineyard worker and a Sicilian viticulturist picking grapes together",
   },
   {
     id: "concept-of-terroir",
-    eyebrow: "Terroir",
+    eyebrow: "Terroir is in Buleleng Coast in the North of Bali",
     title: "Concept of Terroir",
     paragraphs: [
       "Terroir is everything that shapes a vine: the soil, the climate, the landscape, and the people who tend it.",
-      "At Isola Wine, our terroir is the Buleleng Coast in North Bali. Our vines grow in volcanic soil, close to the sea and next to rice fields, in a tropical setting very different from the classic wine regions of Europe. We train them high, in a tent-like shape, to keep the grapes in the shade and let the air move through, and we use no synthetic substances on the plants.",
-      "Italian viticulture meets Balinese tradition here, and every bottle of Isola is grown, made, and bottled 100% in Bali. That is what gives our wines a sense of place that is truly their own.",
+      "We craft unique Balinese wines driven by the concept of terroir; our volcanic soil, sun exposure, wind, climate, and topography create an intense and unique character in the grapes grown and wine produced. Our goal is to perfect this process, delivering the best to wine lovers worldwide.",
     ],
     image: "/assets/imgs/Vineyards/poto2.webp",
     imageAlt: "A vineyard worker holding a bunch of freshly picked grapes",
