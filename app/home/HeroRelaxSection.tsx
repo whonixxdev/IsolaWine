@@ -16,7 +16,12 @@ import {
 import MagneticWrapper from "../components/animations/Magnetic/MagneticWrapper";
 import OurStoryButton from "../components/ui/button/OurStoryButton";
 import DiscoverOurWinesButton from "../components/ui/button/DiscoverOurWinesButton";
-import { SERIF_FONT, WINE_SHOWCASE, type WineShowcaseItem } from "./home-hero.data";
+import {
+  SERIF_FONT,
+  WINE_SHOWCASE,
+  type WineShowcaseItem,
+} from "./home-hero.data";
+import OutlineLinkButton from "../components/ui/button/OutlineLinkButton";
 
 interface HeroRelaxSectionProps {
   relaxRef: RefObject<HTMLDivElement | null>;
@@ -51,13 +56,15 @@ function resolveStandardWine(wine: WineShowcaseItem): WineShowcaseItem {
   const standardImage = matchedEntry
     ? matchedEntry[1]
     : wine.image.replace(/\/limited\//i, "/standar/");
-  const cleanTitle = wine.title.replace(/\blimited(\s+edition)?\b/gi, "").trim();
+  const cleanTitle = wine.title
+    .replace(/\blimited(\s+edition)?\b/gi, "")
+    .trim();
 
   return {
     ...wine,
     title: cleanTitle || wine.title,
     image: standardImage,
-    note: "See details",
+    note: "See details About wine",
     href: "/Wine",
   };
 }
@@ -194,7 +201,7 @@ export default function HeroRelaxSection({
             <h1
               data-relax
               style={SERIF_FONT}
-              className="text-[clamp(1.85rem,8vw,2.5rem)] font-normal leading-[1.05] tracking-[-0.015em] text-[#1E2A21] sm:text-[clamp(2.25rem,5vw,3.25rem)] lg:text-[clamp(2.75rem,5.6vw,6rem)]"
+              className="text-[length:clamp(1.5rem,min(8vw,4.4svh),2.5rem)] font-normal leading-[1.05] tracking-[-0.015em] text-[#1E2A21] sm:text-[clamp(2.25rem,5vw,3.25rem)] lg:text-[clamp(2.75rem,5.6vw,6rem)]"
             >
               Wines from
               <br />
@@ -203,10 +210,10 @@ export default function HeroRelaxSection({
 
             <p
               data-relax
-              className="mt-3 max-w-[44ch] text-sm leading-[1.6] text-[#1E2A21]/80 [@media(max-height:600px)]:hidden sm:mt-5 sm:text-[15.5px] sm:leading-[1.65] lg:mt-7 lg:text-[16.5px]"
+              className="mt-3 max-w-[44ch] text-[length:clamp(0.8125rem,3.5vw,0.9375rem)] leading-[1.6] text-[#1E2A21]/80 [@media(max-height:600px)]:hidden sm:mt-5 sm:text-[15.5px] sm:leading-[1.65] lg:mt-7 lg:text-[16.5px]"
             >
-              Isola means island in Italian. Our wines are grown in Buleleng Coast,
-              North of Bali, and made with Italian winemaking knowledge.
+              Isola means island in Italian. Our wines are grown in Buleleng
+              Coast, North of Bali, and made with Italian winemaking knowledge.
             </p>
 
             <div data-relax className="mt-4 sm:mt-8 lg:mt-12">
@@ -218,7 +225,7 @@ export default function HeroRelaxSection({
             data-relax
             className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-[#1E2A21]/15 px-[6vw] py-3 sm:gap-4 sm:px-[5vw] sm:py-4 lg:px-[4.5vw] lg:py-3.5"
           >
-            <div className="flex items-center gap-3.5 sm:gap-4">
+            <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
               <div className="relative hidden h-14 w-24 shrink-0 overflow-hidden bg-[#E5DBC0]/60 sm:block">
                 <Image
                   src="/assets/imgs/Background/home/BackgroundHome.png"
@@ -228,26 +235,33 @@ export default function HeroRelaxSection({
                   className="object-cover"
                 />
               </div>
-              <div className="max-w-[30ch]">
+              <div className="min-w-0 max-w-[30ch]">
                 <p
                   style={SERIF_FONT}
-                  className="text-base font-medium leading-snug text-[#1E2A21] sm:text-[17px]"
+                  className="text-[length:clamp(0.9375rem,4.2vw,1.0625rem)] font-medium leading-snug text-[#1E2A21] sm:text-[17px]"
                 >
                   Visit the winery
                 </p>
-                <p className="mt-1 text-sm leading-[1.45] text-[#1E2A21]/75">
+                <p className="mt-1 text-[length:clamp(0.75rem,3.3vw,0.875rem)] leading-[1.45] text-[#1E2A21]/75">
                   Tastings and tours at our winery in Tajun, Buleleng.
                 </p>
               </div>
             </div>
 
-            <Link
+            <OutlineLinkButton
+              href="/Contact"
+              label="Reserve"
+              tone="dark"
+              className="lg:hidden"
+            />
+
+            {/* <Link
               href="/Contact"
               className="inline-flex shrink-0 items-center gap-2 border-b border-[#C49A3C] pb-1 text-xs uppercase tracking-[0.2em] text-[#1E2A21] lg:hidden"
             >
               Reserve
               <span aria-hidden="true">→</span>
-            </Link>
+            </Link> */}
 
             <div className="hidden lg:block">
               <MagneticWrapper range={0.1}>
@@ -332,7 +346,11 @@ export default function HeroRelaxSection({
                 aria-label="Previous wine bottle"
                 className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#1E2A21]/55 bg-[#F8F6EF] text-[#1E2A21] transition-colors duration-300 active:border-[#1E2A21] active:bg-[#1E2A21] active:text-[#F8F6EF] disabled:cursor-default disabled:opacity-60"
               >
-                <ChevronLeft aria-hidden="true" strokeWidth={1.5} className="h-5 w-5" />
+                <ChevronLeft
+                  aria-hidden="true"
+                  strokeWidth={1.5}
+                  className="h-5 w-5"
+                />
               </button>
               <button
                 type="button"
@@ -341,7 +359,11 @@ export default function HeroRelaxSection({
                 aria-label="Next wine bottle"
                 className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#1E2A21]/55 bg-[#F8F6EF] text-[#1E2A21] transition-colors duration-300 active:border-[#1E2A21] active:bg-[#1E2A21] active:text-[#F8F6EF] disabled:cursor-default disabled:opacity-60"
               >
-                <ChevronRight aria-hidden="true" strokeWidth={1.5} className="h-5 w-5" />
+                <ChevronRight
+                  aria-hidden="true"
+                  strokeWidth={1.5}
+                  className="h-5 w-5"
+                />
               </button>
             </div>
           </div>
@@ -366,13 +388,13 @@ export default function HeroRelaxSection({
                       </motion.p>
                       <motion.div
                         variants={infoItemVariants}
-                        className="mt-2.5 flex items-center justify-between gap-2 lg:mt-3"
+                        className="mt-2.5 flex items-center justify-between gap-2 lg:mt-1"
                       >
                         <span className="text-xs text-[#1E2A21]/75">
                           {wine.note}
                         </span>
                         <MagneticWrapper range={0.25}>
-                          <div className="-m-2 p-2">
+                          <div className="-translate-y-2 p-1">
                             <Link
                               href="/Wine"
                               aria-label={`View ${wine.title} on Wine page`}

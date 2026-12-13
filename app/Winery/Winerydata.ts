@@ -18,7 +18,7 @@ export const WINERY_SECTIONS: WinerySectionContent[] = [
       "In organic winemaking, the use of herbicides, fertilizers, and sulfites are limited. We respect and adhere to the Italian and European standards and the fundamental oenological practices to guarantee an authentic “organic wine.”",
       "We are proud that we built our winery in one of the most stunning places in Bali, and according to the highest European standards. Sicilian viticulturist, Giacomo Anselmi, personally trains our staff to guarantee our high standards are upheld during every stage of the production process.",
     ],
-    image: "/assets/imgs/Background/about/BackgroundAboutHome.png",
+    image: "/assets/imgs/Background/about/BackgroundAboutHome.jpg",
     imageAlt: "Two winemakers picking ripe grapes from the vine",
   },
   {

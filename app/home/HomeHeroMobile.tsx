@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   motion,
   useReducedMotion,
@@ -12,6 +11,7 @@ import {
 } from "motion/react";
 import HeroRelaxSection from "./HeroRelaxSection";
 import { SERIF_FONT } from "./home-hero.data";
+import OutlineLinkButton from "../components/ui/button/OutlineLinkButton";
 
 const HERO_IMAGE = "/assets/imgs/Background/home/BackgroundMobile.png";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -137,29 +137,19 @@ export default function HomeHeroMobile() {
 
             <motion.div
               variants={itemVariants}
-              className="mt-6 flex items-center justify-between gap-4 border-t border-[#F4F1EA]/35 pt-4"
+              className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-4 border-t border-[#F4F1EA]/35 pt-4"
             >
               <p className="text-xs uppercase tracking-[0.22em] text-[#F4F1EA]/85">
-                Buleleng · North Bali
+                Buleleng · North Of Bali
               </p>
-              <Link
-                href="/About"
-                className="inline-flex shrink-0 items-center gap-2 border-b border-[#C49A3C] pb-1 text-xs font-medium uppercase tracking-[0.22em] text-[#F4F1EA]"
-              >
-                Our Story
-                <span aria-hidden="true">→</span>
-              </Link>
+              <OutlineLinkButton href="/About" label="Our Story" tone="light" />
             </motion.div>
           </div>
         </motion.div>
       </motion.div>
 
       <div className="relative z-10 overflow-hidden rounded-t-[28px] bg-[#F8F6EF]">
-        <HeroRelaxSection
-          relaxRef={relaxRef}
-          landingRef={landingRef}
-          flow
-        />
+        <HeroRelaxSection relaxRef={relaxRef} landingRef={landingRef} flow />
       </div>
     </div>
   );

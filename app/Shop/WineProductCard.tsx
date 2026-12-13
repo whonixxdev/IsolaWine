@@ -21,7 +21,7 @@ interface WineProductCardProps {
 export default function WineProductCard({ item }: WineProductCardProps) {
   return (
     <article className="flex h-full flex-col border border-[#E6DFD1] bg-[#FAF8F2] p-5 sm:p-6">
-      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-white">
+      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-transparent">
         <Image
           src={item.image}
           alt={item.imageAlt}

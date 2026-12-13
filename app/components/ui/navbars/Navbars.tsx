@@ -164,7 +164,7 @@ export default function Navbar({ children }: NavbarProps) {
       <header data-navbar-root className="font-cabinet">
         <motion.div
           animate={{
-            y: isNavbarHidden && !isMobileOrTablet ? "-100%" : "0%",
+            y: isNavbarHidden ? "-100%" : "0%",
           }}
           transition={{
             duration: 0.6,
@@ -179,6 +179,7 @@ export default function Navbar({ children }: NavbarProps) {
 
             <Link
               href="/"
+              onClick={() => setOpen(false)}
               aria-label="Isola Wine"
               className="col-start-2 flex select-none items-center justify-center"
             >

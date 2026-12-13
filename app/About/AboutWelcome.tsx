@@ -54,10 +54,10 @@ const NOTES: NoteItem[] = [
 
 export default function AboutWelcome() {
   return (
-    <div className="mx-auto max-w-6xl space-y-24 px-6 py-24 md:space-y-32 md:py-32">
+    <div className="mx-auto max-w-6xl space-y-20 px-5 py-16 sm:space-y-24 sm:px-6 sm:py-24 md:space-y-32 md:py-32">
       {NOTES.map((note) => (
         <section key={note.id} className="w-full">
-          <div className="grid items-center gap-12 md:grid-cols-12 md:gap-14 lg:gap-20">
+          <div className="grid items-center gap-10 sm:gap-12 md:grid-cols-12 md:gap-14 lg:gap-20">
             <div
               className={
                 note.reverseLayout
@@ -65,7 +65,7 @@ export default function AboutWelcome() {
                   : "md:order-2 md:col-span-5"
               }
             >
-              <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-3xl bg-[#1E2A21]/[0.06]">
+              <div className="relative mx-auto aspect-[3/4] w-full max-w-xs overflow-hidden rounded-3xl bg-[#1E2A21]/[0.06] sm:max-w-md">
                 {note.image ? (
                   <Image
                     src={note.image}
@@ -92,8 +92,8 @@ export default function AboutWelcome() {
             <div
               className={
                 note.reverseLayout
-                  ? "md:order-2 md:col-span-7"
-                  : "md:order-1 md:col-span-7"
+                  ? "min-w-0 md:order-2 md:col-span-7"
+                  : "min-w-0 md:order-1 md:col-span-7"
               }
             >
               <TextTitle
@@ -101,22 +101,22 @@ export default function AboutWelcome() {
                 title={note.title}
                 as="h2"
                 titleClassName="text-4xl sm:text-5xl md:text-[4.15rem]"
-                className="[&_.shrink-0]:-mr-[0.28em] [&_.shrink-0]:text-[13px] [&_.shrink-0]:tracking-[0.28em]"
+                className="[&_.shrink-0]:-mr-[0.14em] [&_.shrink-0]:text-[10px] [&_.shrink-0]:tracking-[0.14em] sm:[&_.shrink-0]:-mr-[0.22em] sm:[&_.shrink-0]:text-[11.5px] sm:[&_.shrink-0]:tracking-[0.22em] md:[&_.shrink-0]:-mr-[0.28em] md:[&_.shrink-0]:text-[13px] md:[&_.shrink-0]:tracking-[0.28em]"
               />
 
-              <figure className="relative mt-8">
+              <figure className="relative mt-6 sm:mt-8">
                 <span
                   aria-hidden="true"
-                  className={`${quoteFont.className} pointer-events-none -mb-6 block select-none text-6xl leading-none text-[#5A1C26]/25`}
+                  className={`${quoteFont.className} pointer-events-none -mb-4 block select-none text-5xl leading-none text-[#5A1C26]/25 sm:-mb-6 sm:text-6xl`}
                 >
                   “
                 </span>
 
-                <div className="space-y-4">
+                <div className="space-y-3.5 sm:space-y-4">
                   {note.paragraphs.map((paragraph, index) => (
                     <blockquote
                       key={index}
-                      className={`${quoteFont.className} text-[clamp(1.2rem,1.8vw,1.48rem)] italic leading-[1.68] text-[#1E2A21]/95`}
+                      className={`${quoteFont.className} text-[clamp(1.12rem,4.3vw,1.48rem)] italic leading-[1.65] text-[#1E2A21]/95 sm:leading-[1.68]`}
                     >
                       {paragraph}
                     </blockquote>
@@ -124,19 +124,25 @@ export default function AboutWelcome() {
                 </div>
 
                 <figcaption
-                  className={`${bodyFont.className} mt-8 flex items-center justify-end gap-4 border-t border-[#1E2A21]/20 pt-6 text-right`}
+                  className={`${bodyFont.className} mt-6 flex items-center gap-3 border-t border-[#1E2A21]/20 pt-5 sm:mt-8 sm:gap-4 sm:pt-6 ${
+                    note.reverseLayout
+                      ? "justify-end text-right md:justify-start md:text-left"
+                      : "justify-end text-right"
+                  }`}
                 >
-                  <div>
-                    <span className="block text-[17px] font-semibold tracking-wide text-[#1E2A21]">
+                  <div className={note.reverseLayout ? "md:order-2 min-w-0" : "min-w-0"}>
+                    <span className="block text-[15px] font-semibold tracking-wide text-[#1E2A21] sm:text-[17px]">
                       {note.name}
                     </span>
-                    <span className="mt-1 block text-xs font-medium uppercase tracking-[0.22em] text-[#5A1C26]">
+                    <span className="mt-1 block text-[10px] font-medium uppercase leading-relaxed tracking-[0.15em] text-[#5A1C26] sm:text-xs sm:tracking-[0.22em]">
                       {note.role}
                     </span>
                   </div>
                   <span
                     aria-hidden="true"
-                    className="h-8 w-[2px] bg-[#5A1C26]"
+                    className={`h-7 w-[2px] shrink-0 bg-[#5A1C26] sm:h-8 ${
+                      note.reverseLayout ? "md:order-1" : ""
+                    }`}
                   />
                 </figcaption>
               </figure>
