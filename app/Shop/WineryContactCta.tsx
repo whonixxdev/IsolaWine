@@ -9,7 +9,7 @@ const bodyFont = Jost({
   weight: ["300", "400", "500"],
 });
 
-const WHATSAPP_NUMBER = "628113970051";
+const WHATSAPP_NUMBER = "+62 811-3970-05 ";
 const CONTACT_EMAIL = "info@cantinebalitawine.com";
 
 interface WineryContactCtaProps {

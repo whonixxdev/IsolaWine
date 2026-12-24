@@ -16,7 +16,7 @@ const MILESTONES: Milestone[] = [
     label: "In 2012",
     side: "right",
     description:
-      "we embarked on our mission to produce authentic, high-quality organic wine variations in Bali. This period marked the beginning of the long road cultivating our vineyards and developing a unique agronomy program in the tropics.",
+      "We embarked on our mission to produce authentic, high-quality wines in Bali. This period marked the beginning of the long road cultivating our vineyards and developing a unique agronomy program in the tropics.",
     logo: "/assets/logo/LogoAboutDark.png",
     logoAlt: "Isola Wine crest",
   },
@@ -25,7 +25,7 @@ const MILESTONES: Milestone[] = [
     label: "2014",
     side: "left",
     description:
-      "was the year we released our first and limited batch of wine to the market. Two years of relentless experimentation, research, and development, as well as an iron will to succeed without compromising our non-negotiable quality, were required to reach this milestone in our history.",
+      "Was the year we released our first and limited batch of wine to the market. Two years of experimentation, research, and development, as well as an iron will to succeed without compromising our non-negotiable quality, were required to reach this milestone in our history.",
     logo: "/assets/logo/LogoPura.png",
     logoAlt: "Balinese temple illustration",
   },
@@ -34,7 +34,7 @@ const MILESTONES: Milestone[] = [
     label: "Today",
     side: "right",
     description:
-      "our vineyards are mature and productive, and our winery is operating at full capacity. The quality of our wine is meeting and exceeding our expectations, as we continue to fine-tune our production process. We are now years into the development of Isola Wines, and we have only just started. This is a reflection of where we are today, and you can expect great things from us!",
+      "We are now years into the development of Isola Wine, and we have only just started. This is a reflection of where we are today, and you can expect great things from us!",
     logo: "/assets/logo/LogoDance.png",
     logoAlt: "Balinese dancer illustration",
   },

@@ -1,15 +1,32 @@
-export const SUBJECT_OPTIONS = ["Sales", "Tours & Event", "Isola Training", "Other"] as const;
+export const SUBJECT_OPTIONS = [
+  "Sales",
+  "Tours & Event",
+  "Isola Training",
+  "Other",
+] as const;
 
 export type Subject = (typeof SUBJECT_OPTIONS)[number];
 
 export const CONTACT_EMAIL = "info@cantinebalitawine.com";
 
-export const WHATSAPP_URL = "https://wa.me/+628113970062";
+export const CONTACT_PHONE = "+628113970051";
+export const CONTACT_PHONE_TEL = "+628113970051";
+
+export const WHATSAPP_PRIMARY_DISPLAY = "+628113970051";
+export const WHATSAPP_PRIMARY_URL = "https://wa.me/628113970051";
+
+export const WHATSAPP_SECONDARY_DISPLAY = "+628113970062";
+export const WHATSAPP_SECONDARY_URL = "https://wa.me/628113970062";
 
 export interface ContactDetailItem {
   label: string;
   value: string;
   href?: string;
+  layout?: "stack" | "pair";
+  secondaryValue?: string;
+  secondaryHref?: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
 }
 
 export const CONTACT_DETAILS: ContactDetailItem[] = [
@@ -33,7 +50,12 @@ export const CONTACT_DETAILS: ContactDetailItem[] = [
   },
   {
     label: "WhatsApp",
-    value: "+62 811-3970-062",
-    href: WHATSAPP_URL,
+    layout: "pair",
+    primaryLabel: "",
+    value: WHATSAPP_SECONDARY_DISPLAY,
+    href: WHATSAPP_SECONDARY_URL,
+    secondaryLabel: "",
+    secondaryValue: WHATSAPP_PRIMARY_DISPLAY,
+    secondaryHref: WHATSAPP_PRIMARY_URL,
   },
 ];

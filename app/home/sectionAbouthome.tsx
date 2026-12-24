@@ -104,7 +104,7 @@ export default function SectionAboutHome() {
             </MagneticWrapper>
           </motion.div>
 
-          <div className="mt-11 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-3 sm:gap-6">
+          <div className="mt-11 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-9">
             {STORY_POINTS.map((point) => (
               <motion.div
                 key={point.number}

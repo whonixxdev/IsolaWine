@@ -9,7 +9,7 @@ import { SERIF_FONT } from "./home-hero.data";
 interface WorldItem {
   number: string;
   title: string;
-  text: string;
+
   image: string;
   alt: string;
   href: string;
@@ -21,7 +21,7 @@ const WORLD_ITEMS: WorldItem[] = [
   {
     number: "01",
     title: "Wines",
-    text: "Red, white and rosé",
+
     image: "/assets/imgs/Background/ImageWINES.png",
     alt: "Isola wine bottles in a copper bucket",
     href: "/About",
@@ -29,7 +29,7 @@ const WORLD_ITEMS: WorldItem[] = [
   {
     number: "02",
     title: "Vineyards",
-    text: "Grown with care in Bali",
+
     image: "/assets/imgs/Background/ImageVINEYARDS.png",
     alt: "Vineyard worker harvesting grapes",
     href: "/Vineyards",
@@ -37,7 +37,7 @@ const WORLD_ITEMS: WorldItem[] = [
   {
     number: "03",
     title: "Winery",
-    text: "Where each bottle is made",
+
     image: "/assets/imgs/Background/ImageWINERY.png",
     alt: "Stainless steel fermentation tanks in the winery",
     href: "/Winery",
@@ -45,7 +45,7 @@ const WORLD_ITEMS: WorldItem[] = [
   {
     number: "04",
     title: "Explore",
-    text: "Visit and taste at the source",
+
     image: "/assets/imgs/Background/ImageEXPLORE.png",
     alt: "Two friends sharing wine at sunset",
     href: "/Gallery",

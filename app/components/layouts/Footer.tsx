@@ -68,7 +68,7 @@ const contactItems: ContactItem[] = [
   },
   {
     label: "WhatsApp",
-    value: "+62 811 3970 051",
+    value: "+62 811-3970-051",
     href: "https://wa.me/628113970051",
   },
 ];
@@ -321,8 +321,6 @@ export default function Footer() {
 
         <p className="text-[13px] font-light uppercase tracking-[0.1em] text-[#F8F6EF]/55 md:text-right">
           Isola Wine
-          <span className="mx-2">·</span>
-          Made by Isola IT
         </p>
       </div>
     </footer>

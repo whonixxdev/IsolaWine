@@ -15,7 +15,7 @@ export const WINERY_SECTIONS: WinerySectionContent[] = [
     paragraphs: [
       "Indonesia doesn’t officially regulate the winemaking industry at this time. However, Cantine Balita follows the Italian organic winemaking culture, making sure we produce wines of the highest European standard and quality.",
       "We use only certified organic products in our vinification process, minimizing the necessary corrections of the wine to enhance the natural properties and flavors.",
-      "In organic winemaking, the use of herbicides, fertilizers, and sulfites are limited. We respect and adhere to the Italian and European standards and the fundamental oenological practices to guarantee an authentic “organic wine.”",
+      "In organic winemaking, the use of herbicides, fertilizers, and sulfites are limited.",
       "We are proud that we built our winery in one of the most stunning places in Bali, and according to the highest European standards. Sicilian viticulturist, Giacomo Anselmi, personally trains our staff to guarantee our high standards are upheld during every stage of the production process.",
     ],
     image: "/assets/imgs/Background/about/BackgroundAboutHome.jpg",

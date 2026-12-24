@@ -14,7 +14,7 @@ export interface GrapeVariety extends ImageSource {
   id: string;
   name: string;
   type: string;
-  description: string;
+  // description: string;
   details: GrapeDetails;
 }
 
@@ -42,8 +42,8 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     id: "malvasia-nera",
     name: "Malvasia Nera",
     type: "Red grape",
-    description:
-      "A dark-skinned Italian grape known for its aromatic, fruit-forward character.",
+    // description:
+    //   "A dark-skinned Italian grape known for its aromatic, fruit-forward character.",
     image: "/assets/imgs/Background/vineyards/Malvasianera.png",
     imageAlt: "Malvasia Nera grapes on the vine",
     details: {
@@ -60,8 +60,8 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     id: "syrah",
     name: "Syrah",
     type: "Red grape",
-    description:
-      "A classic red grape that thrives in warm climates, giving deep colour and structure.",
+    // description:
+    //   "A classic red grape that thrives in warm climates, giving deep colour and structure.",
     image: "/assets/imgs/Background/vineyards/syrahgrapes.png",
     imageAlt: "Syrah grapes on the vine",
     details: {
@@ -78,8 +78,8 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     id: "muscat-bleu",
     name: "Muscat Bleu",
     type: "Aromatic grape",
-    description:
-      "An aromatic grape with the distinctive perfume of the muscat family.",
+    // description:
+    //   "An aromatic grape with the distinctive perfume of the muscat family.",
     image: "/assets/imgs/Background/vineyards/muscatbleugrape.png",
     imageAlt: "Muscat Bleu grapes on the vine",
     details: {
@@ -96,8 +96,8 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     id: "chenin-blanc",
     name: "Chenin Blanc",
     type: "White grape",
-    description:
-      "A versatile white grape with bright acidity and a fresh, fruity character.",
+    // description:
+    //   "A versatile white grape with bright acidity and a fresh, fruity character.",
     image: "/assets/imgs/Background/vineyards/cheninblancgrape.png",
     imageAlt: "Chenin Blanc grapes on the vine",
     details: {
@@ -114,8 +114,8 @@ export const GRAPE_VARIETIES: GrapeVariety[] = [
     id: "muscat-vallier",
     name: "Muscat St Vallier",
     type: "White grape",
-    description:
-      "A white grape variety with green berries and a distinctive French varietal heritage.",
+    // description:
+    //   "A white grape variety with green berries and a distinctive French varietal heritage.",
     image: "/assets/imgs/Background/vineyards/muscatstvaliergrape.png",
     imageAlt: "Muscat St Vallier grapes on the vine",
     details: {
@@ -145,11 +145,11 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
   },
   {
     id: "concept-of-terroir",
-    eyebrow: "Terroir is in Buleleng Coast in the North of Bali",
+    eyebrow: "Terroir in Buleleng Coast, North of Bali",
     title: "Concept of Terroir",
     paragraphs: [
       "Terroir is everything that shapes a vine: the soil, the climate, the landscape, and the people who tend it.",
-      "We craft unique Balinese wines driven by the concept of terroir our volcanic soil, sun exposure, wind, climate, and topography create an intense and unique character in the grapes grown and wine produced. Our goal is to perfect this process, delivering the best to wine lovers worldwide.",
+"We craft unique Balinese wines driven by the concept of terroir: our volcanic soil, sun exposure, wind, climate, and topography create an intense and unique character in the grapes grown and wine produced. Our goal is to perfect this process, delivering the best to wine lovers worldwide.",
     ],
     image: "/assets/imgs/Vineyards/poto2.webp",
     imageAlt: "A vineyard worker holding a bunch of freshly picked grapes",
@@ -159,6 +159,6 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
 export const VINEYARDS_CLOSING = {
   eyebrow: "From the vine",
   title: "Discover our wines",
-  text: "Every bottle of Isola begins in these vineyards.",
+
   href: "/Gallery/wine",
 };

@@ -66,14 +66,14 @@ export const WINE_SHOWCASE: WineShowcaseItem[] = [
     alt: "Isola Bianco bottle",
     href: "/Shop",
   },
-  {
-    id: "limited-riserva",
-    title: "Riserva Syrah",
-    note: "Limited edition",
-    image: "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
-    alt: "Isola Riserva limited edition bottle",
-    href: "/Shop",
-  },
+  // {
+  //   id: "limited-riserva",
+  //   title: "Riserva Syrah",
+  //   note: "Limited edition",
+  //   image: "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
+  //   alt: "Isola Riserva limited edition bottle",
+  //   href: "/Shop",
+  // },
   {
     id: "standar-moscato-dolce-reg",
     title: "Moscato Dolce",

@@ -27,6 +27,77 @@ interface ColumnProps {
   waveIntensity: number;
 }
 
+function getScale(img: HTMLImageElement) {
+  if (!img.naturalWidth || !img.naturalHeight) return 1;
+
+  const width = 200;
+  const height = Math.max(
+    1,
+    Math.round((img.naturalHeight / img.naturalWidth) * width)
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+
+  if (!context) return 1;
+
+  context.drawImage(img, 0, 0, width, height);
+  const { data } = context.getImageData(0, 0, width, height);
+  let left = width;
+  let right = -1;
+  let top = height;
+  let bottom = -1;
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * 4 + 3] > 200) {
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+    }
+  }
+
+  const contentWidth = 2 * Math.min(width / 2 - left, right + 1 - width / 2);
+  const contentHeight = 2 * Math.min(height / 2 - top, bottom + 1 - height / 2);
+
+  if (contentWidth <= 0 || contentHeight <= 0) return 1;
+
+  const cover = Math.max(4 / width, 5 / height);
+  const scale = Math.max(
+    4 / (contentWidth * cover),
+    5 / (contentHeight * cover)
+  );
+
+  return scale > 1.001 ? scale * 1.02 : 1;
+}
+
+function FitImage({ src }: { src: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const img = ref.current;
+    if (img?.complete) setScale(getScale(img));
+  }, [src]);
+
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt="Isola Wine gallery"
+      draggable={false}
+      loading="lazy"
+      decoding="async"
+      onLoad={(event) => setScale(getScale(event.currentTarget))}
+      className="h-full w-full object-cover"
+      style={{ transform: `scale(${scale})` }}
+    />
+  );
+}
+
 function GalleryColumn({
   images,
   index,
@@ -62,14 +133,7 @@ function GalleryColumn({
           style={{ aspectRatio: "4/5" }}
           key={`${index}-${i}`}
         >
-          <img
-            src={src}
-            alt="Isola Wine gallery"
-            draggable={false}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
+          <FitImage src={src} />
         </div>
       ))}
     </motion.div>
@@ -108,7 +172,8 @@ export default function ScrollVelocityWave({
     mass: 0.6,
   });
 
-  const effectiveParallax = activeColumns === 2 ? parallaxDistance * 0.5 : parallaxDistance;
+  const effectiveParallax =
+    activeColumns === 2 ? parallaxDistance * 0.5 : parallaxDistance;
 
   const columnImages = useMemo(() => {
     const grouped: string[][] = Array.from({ length: activeColumns }, () => []);
