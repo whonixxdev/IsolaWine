@@ -42,7 +42,6 @@ export default function VineyardsClosing() {
           variants={rise}
           className={`${bodyFont.className} max-w-[28rem] text-center text-[14px] font-light leading-[1.8] text-[#1E2A21]/75 sm:text-[15px] lg:text-[16px]`}
         >
-          {VINEYARDS_CLOSING.text}
         </motion.p>
 
         <motion.div variants={rise} className="mt-8 lg:mt-10">

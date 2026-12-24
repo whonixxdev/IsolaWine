@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { AnimatePresence, motion, type Variants } from "motion/react";
@@ -39,12 +39,8 @@ const introRise: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
 };
 
-/**
- * Desktop (lg): grid 6 kolom, tiap card span 2 kolom.
- * Baris 1 → card 1, 2, 3 (penuh).
- * Baris 2 → card 4 mulai di kolom 2, card 5 ikut di kolom 4–5,
- * sehingga 2 card bawah berada di tengah.
- */
+const emptySubscribe = () => () => {};
+
 const desktopPlacement = (index: number) =>
   index === 3 ? "lg:col-span-2 lg:col-start-2" : "lg:col-span-2";
 
@@ -60,11 +56,10 @@ export default function GrapeVarieties() {
     setSelected(variety);
   };
 
-  const closeDetail = useCallback(() => {
+  const closeDetail = () => {
     setSelected(null);
-    // kembalikan fokus ke card yang diklik (aksesibilitas keyboard)
     requestAnimationFrame(() => triggerRef.current?.focus());
-  }, []);
+  };
 
   return (
     <section className="relative w-full px-[6vw] py-16 sm:py-20 lg:py-28">
@@ -114,11 +109,10 @@ export default function GrapeVarieties() {
                 <p
                   className={`${bodyFont.className} mt-3 text-[13px] font-light leading-[1.7] text-[#1E2A21]/75 sm:text-[14px]`}
                 >
-                  {variety.description}
+                  {/* {variety.description} */}
                 </p>
               </div>
 
-              {/* Tombol transparan menutupi seluruh card → seluruh card bisa diklik */}
               <button
                 type="button"
                 aria-haspopup="dialog"
@@ -136,10 +130,6 @@ export default function GrapeVarieties() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Popup detail: gambar di kiri, penjelasan di kanan (desktop/tablet)  */
-/* ------------------------------------------------------------------ */
-
 function GrapeDetailModal({
   variety,
   onClose,
@@ -148,11 +138,12 @@ function GrapeDetailModal({
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
-  useEffect(() => setMounted(true), []);
-
-  // Esc untuk menutup + kunci scroll halaman saat popup terbuka
   useEffect(() => {
     if (!variety) return;
 
@@ -184,7 +175,6 @@ function GrapeDetailModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: EASE }}
         >
-          {/* Backdrop */}
           <button
             type="button"
             aria-label="Close details"
@@ -193,7 +183,6 @@ function GrapeDetailModal({
             className="absolute inset-0 cursor-default bg-[#1E2A21]/60 backdrop-blur-[3px]"
           />
 
-          {/* Panel */}
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -204,7 +193,6 @@ function GrapeDetailModal({
             transition={{ duration: 0.5, ease: EASE }}
             className="relative grid max-h-[90vh] w-full max-w-[1040px] grid-cols-1 overflow-y-auto rounded-[1.25rem] bg-[#F7F6F2] shadow-[0_30px_80px_-20px_rgba(30,42,33,0.45)] md:grid-cols-[1fr_1.05fr] md:overflow-hidden"
           >
-            {/* Kiri: gambar */}
             <ImageSlot
               src={variety.image}
               alt={variety.imageAlt}
@@ -212,7 +200,6 @@ function GrapeDetailModal({
               className="aspect-[4/3] w-full md:aspect-auto md:h-full md:min-h-[34rem]"
             />
 
-            {/* Kanan: penjelasan */}
             <div className="flex flex-col p-6 sm:p-8 md:max-h-[90vh] md:overflow-y-auto lg:p-12">
               <p
                 className={`${bodyFont.className} text-[13px] font-normal text-[#5A1C26]`}
@@ -268,7 +255,6 @@ function GrapeDetailModal({
               </div>
             </div>
 
-            {/* Tombol tutup */}
             <button
               ref={closeRef}
               type="button"
