@@ -149,7 +149,7 @@ export default function SectionWorldHome() {
                     </h3>
 
                     <p className="mt-2.5 text-[11.5px] leading-[1.5] text-[#1E2A21]/65 sm:mt-3 sm:text-[12px]">
-                      {item.text}
+                      {/* {item.text} */}
                     </p>
                   </div>
                 </motion.article>
