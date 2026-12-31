@@ -139,7 +139,7 @@ export const VINEYARDS_FEATURES: VineyardsFeatureContent[] = [
       "Our vineyards are tended by a local Balinese team, working alongside our Sicilian viticulturist, Giacomo Anselmi, who personally trains our staff.",
       "Italian know-how guides the way we care for the vines, while the daily experience of our Balinese team shapes how that knowledge is applied to the island’s land and climate.",
     ],
-    image: "/assets/imgs/Vineyards/poto4.webp",
+    image: "/assets/imgs/Background/Vineyards/Picture.webp",
     imageAlt:
       "A Balinese vineyard worker and a Sicilian viticulturist picking grapes together",
   },

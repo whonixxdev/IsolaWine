@@ -202,7 +202,7 @@ export const WINE_VARIANTS: WineItemData[] = [
     name: "Rosato",
     type: "Dry rose wine",
     category: "Standard",
-    image: "/assets/imgs/botol/standar/StandarRosatoreg.png",
+    image: "/assets/imgs/botol/standar/Rosatobottle.png",
     imageAlt: "Isola Rosato regular bottle",
     grape: "Malvasia Nera and Muscat Bleu",
     specs: [
@@ -298,7 +298,7 @@ export const WINE_VARIANTS: WineItemData[] = [
     name: "Isola Rosso Small",
     type: "Small batch wine",
     category: "Small",
-    image: "/assets/imgs/botol/small/Smallisola.jpg",
+    image: "/assets/imgs/botol/small/SmallRosso.jpg",
     imageAlt: "Isola Rosso Small bottle",
     grape: "Malvasia Nera and Syrah",
     specs: [
@@ -336,7 +336,7 @@ export const WINE_VARIANTS: WineItemData[] = [
     name: "Isola Rubino Dolce Small",
     type: "Small batch wine",
     category: "Small",
-    image: "/assets/imgs/botol/small/Smallisola3.jpg",
+    image: "/assets/imgs/botol/small/SmallRubinoDolce.jpg",
     imageAlt: "Isola Rubino Dolce Small bottle",
     grape: "100% Malvasia Nera",
     specs: [
@@ -355,7 +355,7 @@ export const WINE_VARIANTS: WineItemData[] = [
     name: "Isola Rosato Small",
     type: "Small batch wine",
     category: "Small",
-    image: "/assets/imgs/botol/small/Smallisola4.jpg",
+    image: "/assets/imgs/botol/small/SmallRosato.jpg",
     imageAlt: "Isola Rosato Small bottle",
     grape: "Malvasia Nera and Muscat Bleu",
     specs: [
@@ -374,7 +374,7 @@ export const WINE_VARIANTS: WineItemData[] = [
     name: "Isola Bianco Raw Small",
     type: "Small batch wine",
     category: "Small",
-    image: "/assets/imgs/botol/small/Smallisola5.jpg",
+    image: "/assets/imgs/botol/small/SmallBianco.jpg",
     imageAlt: "Isola Bianco Raw Small bottle",
     grape: "100% Muscat St Vallier",
     specs: [
