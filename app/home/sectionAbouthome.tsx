@@ -30,7 +30,7 @@ const STORY_POINTS: StoryPoint[] = [
   {
     number: "03",
     title: "Sustainability",
-    text: "Paper labels, and waste returned to the vineyard.",
+    text: "Paper labels and waste returned to the vineyard.",
   },
   {
     number: "04",

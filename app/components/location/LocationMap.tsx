@@ -26,7 +26,7 @@ export default function LocationMap() {
         <div className="mx-auto mb-8 w-full max-w-3xl text-center sm:mb-10 [&_h2]:!text-center [&_h2]:!text-2xl [&_h2]:!leading-tight [&_h2]:![overflow-wrap:normal] [&_h2]:![word-break:normal] sm:[&_h2]:!text-3xl lg:[&_h2]:!text-4xl">
           <TextTitle
             eyebrow="Find us"
-            title="Find Isola Wine at your area"
+            title="Find Isola Wine in your area"
             as="h2"
           />
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#1E2A21]/70 sm:text-base">

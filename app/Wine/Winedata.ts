@@ -79,8 +79,7 @@ export const WINE_VARIANTS: WineItemData[] = [
     ],
     tasting:
       "Straw yellow color with an intensely aromatic bouquet of tropical fruits and white flowers; medium sweet, gently effervescent, and refreshing.",
-    pairing:
-      "Aperitif, light dishes, Asian cuisine, or desserts.",
+    pairing: "Aperitif, light dishes, Asian cuisine, or desserts.",
   },
   {
     id: "limited-riserva",
@@ -296,11 +295,11 @@ export const WINE_VARIANTS: WineItemData[] = [
   {
     id: "small-isola-1",
     family: "rosso",
-    name: "Isola Small 01",
+    name: "Isola Rosso Small",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola.jpg",
-    imageAlt: "Isola Small Batch No. 01 selection",
+    imageAlt: "Isola Rosso Small bottle",
     grape: "Malvasia Nera and Syrah",
     specs: [
       { label: "Size & ABV", value: "750ml & 187ml – 13% ABV" },
@@ -315,11 +314,11 @@ export const WINE_VARIANTS: WineItemData[] = [
   {
     id: "small-isola-2",
     family: "bianco",
-    name: "Isola Small 02",
+    name: "Isola Bianco Small",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola2.jpg",
-    imageAlt: "Isola Small Batch No. 02 selection",
+    imageAlt: "Isola Bianco Small bottle",
     grape: "Muscat St. Vallier and Chenin Blanc",
     specs: [
       { label: "Size & ABV", value: "750ml & 187ml – 12% ABV" },
@@ -334,11 +333,11 @@ export const WINE_VARIANTS: WineItemData[] = [
   {
     id: "small-isola-3",
     family: "rubino-dolce",
-    name: "Isola Small 03",
+    name: "Isola Rubino Dolce Small",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola3.jpg",
-    imageAlt: "Isola Small Batch No. 03 selection",
+    imageAlt: "Isola Rubino Dolce Small bottle",
     grape: "100% Malvasia Nera",
     specs: [
       { label: "Size & ABV", value: "750ml & 187ml – 12.5% ABV" },
@@ -353,11 +352,11 @@ export const WINE_VARIANTS: WineItemData[] = [
   {
     id: "small-isola-4",
     family: "rosato",
-    name: "Isola Small 04",
+    name: "Isola Rosato Small",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola4.jpg",
-    imageAlt: "Isola Small Batch No. 04 selection",
+    imageAlt: "Isola Rosato Small bottle",
     grape: "Malvasia Nera and Muscat Bleu",
     specs: [
       { label: "Size & ABV", value: "750ml & 187ml – 12.5% ABV" },
@@ -372,11 +371,11 @@ export const WINE_VARIANTS: WineItemData[] = [
   {
     id: "small-isola-5",
     family: "bianco-raw",
-    name: "Isola Small 05",
+    name: "Isola Bianco Raw Small",
     type: "Small batch wine",
     category: "Small",
     image: "/assets/imgs/botol/small/Smallisola5.jpg",
-    imageAlt: "Isola Small Batch No. 05 selection",
+    imageAlt: "Isola Bianco Raw Small bottle",
     grape: "100% Muscat St Vallier",
     specs: [
       { label: "Size & ABV", value: "750ml & 187ml – 12.5% ABV" },
@@ -396,6 +395,17 @@ const CATEGORY_ORDER: Record<WineCategory, number> = {
   Small: 2,
 };
 
+const FAMILY_ORDER: readonly string[] = [
+  "riserva-syrah",
+  "rosso",
+  "bianco",
+  "rosato",
+  "moscato-dolce",
+  "rubino-dolce",
+  "bianco-raw",
+  "rosso-raw",
+];
+
 const VARIANTS_BY_FAMILY = new Map<string, WineItemData[]>();
 
 [...WINE_VARIANTS]
@@ -409,6 +419,8 @@ const VARIANTS_BY_FAMILY = new Map<string, WineItemData[]>();
 export const WINES: WineItemData[] = Array.from(
   VARIANTS_BY_FAMILY.values(),
   (variants) => variants[0],
+).sort(
+  (a, b) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family),
 );
 
 export const getWineVariants = (wine: WineItemData): WineItemData[] =>

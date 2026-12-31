@@ -38,13 +38,13 @@ const SWIPE_DISTANCE = 60;
 const SWIPE_VELOCITY = 400;
 
 const STANDARD_BOTTLE_MAP: Record<string, string> = {
-  rosso: "/assets/imgs/botol/standar/StandarRossoreg.png",
-  bianco: "/assets/imgs/botol/standar/StandarBianco.png",
-  rosato: "/assets/imgs/botol/standar/StandarRosatoreg.png",
+  "rosso": "/assets/imgs/botol/standar/StandarRossoreg.png",
+  "bianco": "/assets/imgs/botol/standar/StandarBianco.png",
+  "rosato": "/assets/imgs/botol/standar/StandarRosatoreg.png",
   "moscato-dolce": "/assets/imgs/botol/standar/StandarMoscatoDolcereg.png",
   "moscato dolce": "/assets/imgs/botol/standar/StandarMoscatoDolcereg.png",
-  riserva: "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
-  "syrah riserva": "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
+  "riserva": "/assets/imgs/botol/standar/StandarSyrahRiserve.PNG",
+  "syrah riserva": "/assets/imgs/botol/standar/StandarSyrahRiserve.png",
   "rubino dolce": "/assets/imgs/botol/standar/StandarRubinoDolce.png",
 };
 
