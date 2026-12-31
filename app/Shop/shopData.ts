@@ -37,7 +37,7 @@ export const WINE_SHOP_ITEMS: WineShopItem[] = [
     number: "04",
     name: "ISOLA ROSATO",
     varietal: "Malvasia Nera and Muscat Bleu",
-    image: "/assets/imgs/botol/standar/StandarRosatoreg.png",
+    image: "/assets/imgs/botol/standar/Rosatobottle.png",
     imageAlt: "Isola Rosato regular bottle",
   },
   {
